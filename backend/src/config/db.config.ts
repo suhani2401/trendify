@@ -1,7 +1,8 @@
 // Load config from your config file
 import { Sequelize } from "sequelize-typescript";
-import config from "../config/config";
+import config from "@/config/config";
 import dotenv from "dotenv";
+import { Dialect } from "sequelize";
 dotenv.config({ quiet: true });
 
 // Choose environment config
@@ -15,6 +16,6 @@ export const sequelize = new Sequelize({
   password: config_env.password,
   host: config_env.host,
   port: config_env.port,
-  dialect: config_env.dialect as any,
+  dialect: config_env.dialect as Dialect,
   logging: false,
 });

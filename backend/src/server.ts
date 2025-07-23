@@ -1,7 +1,7 @@
-import db from "./models";
+import db from "@/models";
 import dotenv from "dotenv";
-import { logger } from "./utils/logger";
-import app from "./app";
+import { logger } from "@/utils/logger";
+import app from "@/app";
 dotenv.config({ quiet: true });
 
 const PORT = process.env.PORT;

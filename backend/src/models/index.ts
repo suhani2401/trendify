@@ -1,6 +1,6 @@
 import { readdirSync } from "fs";
 import { join, extname, basename } from "path";
-import { sequelize } from "../config/db.config";
+import { sequelize } from "@/config/db.config";
 
 const modelsDir = __dirname;
 const db: any = {};

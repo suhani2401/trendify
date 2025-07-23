@@ -14,15 +14,10 @@ export const generalResultResponse = <T>(
   };
 };
 
-export const generalErrorResponse = (
-  status: number,
-  message: string,
-  error: any
-) => {
+export const generalErrorResponse = (status: number, message: string) => {
   return {
     status: status,
     message: message,
-    error,
   };
 };
 

@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import ejs from "ejs";
 import path from "path";
-import { logger } from "./logger";
+import { logger } from "@/utils/logger";
 
 const transporter = nodemailer.createTransport({
   service: "Gmail",
@@ -20,7 +20,7 @@ export const sendMail = async (
   try {
     const templatePath = path.join(
       __dirname,
-      "./templates",
+      "@/utils/templates",
       `${template}.ejs`
     );
     const htmlContent = await ejs.renderFile(templatePath, payload);
