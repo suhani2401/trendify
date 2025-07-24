@@ -9,6 +9,7 @@ export class AuthController {
   constructor(private authServices: AuthServices = new AuthServices()) {}
 
   login = async (req: Request, res: Response) => {
+    console.log('hello');
     const { username, password, timezone } = req.body;
     try {
       const user = await this.authServices.validateUser(

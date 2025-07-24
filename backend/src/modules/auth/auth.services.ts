@@ -26,7 +26,7 @@ export class AuthServices {
       if (isPasswordValid) {
         const token = generateJwtToken(user);
         user.timezone = timezone;
-        return {user: await this.authRepository.updateUser(user), token}; 
+        return { user: await this.authRepository.updateUser(user), token };
       }
       throw new Error("Invalid credentials");
     } else throw new Error("User not found");

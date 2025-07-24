@@ -1,3 +1,4 @@
+import "module-alias/register";
 import db from "@/models";
 import dotenv from "dotenv";
 import { logger } from "@/utils/logger";

@@ -1,5 +1,5 @@
 'use strict';
-const seedId = require("@/helper/constants");
+const seedId = require("../helper/constants");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {

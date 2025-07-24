@@ -33,6 +33,7 @@ export const sendMail = async (
     };
 
     await transporter.sendMail(mailOptions);
+    console.log(to);
     logger.info(`Email sent to ${to}`);
   } catch (error) {
     logger.error(`Error sending email: ${error}`);
