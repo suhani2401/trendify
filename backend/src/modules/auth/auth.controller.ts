@@ -9,7 +9,6 @@ export class AuthController {
   constructor(private authServices: AuthServices = new AuthServices()) {}
 
   login = async (req: Request, res: Response) => {
-    console.log('hello');
     const { username, password, timezone } = req.body;
     try {
       const user = await this.authServices.validateUser(
@@ -17,7 +16,7 @@ export class AuthController {
         password,
         timezone
       );
-
+      
       res.cookie("token", user.token, {
         httpOnly: true,
         maxAge: 24 * 60 * 60 * 1000, // 1 day
@@ -37,6 +36,7 @@ export class AuthController {
       }
     }
   };
+
 
   register = async (req: Request, res: Response) => {
     const userData = req.body;

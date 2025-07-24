@@ -1,5 +1,11 @@
 // src/repositories/base.repository.ts
-import { WhereOptions, FindOptions, ModelStatic, CreationAttributes } from "sequelize";
+import {
+  WhereOptions,
+  FindOptions,
+  ModelStatic,
+  CreationAttributes,
+  Transaction,
+} from "sequelize";
 import { Model } from "sequelize-typescript";
 
 export class BaseRepository<T extends Model> {
@@ -9,16 +15,15 @@ export class BaseRepository<T extends Model> {
     this.model = model;
   }
 
-  async create(data: CreationAttributes<T>): Promise<T> {
-    return await this.model.create(data);
+  async create(
+    data: CreationAttributes<T>,
+    options: { transaction?: Transaction } = {}
+  ): Promise<T> {
+    return await this.model.create(data, options);
   }
 
-  async findById(id: string | number): Promise<T | null> {
-    return await this.model.findByPk(id);
-  }
-
-  async findOne(where: WhereOptions): Promise<T | null> {
-    return await this.model.findOne({ where });
+  async findOne(options: FindOptions): Promise<T | null> {
+    return await this.model.findOne(options);
   }
 
   async findAll(options?: FindOptions): Promise<T[]> {
