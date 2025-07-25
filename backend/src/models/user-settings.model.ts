@@ -28,6 +28,6 @@ export default class UserSettings extends Model {
   @Column(DataType.BOOLEAN)
   private_account!: boolean;
 
-  @BelongsTo(() => User)
+  @BelongsTo(() => User, {foreignKey: "user_id"})
   user!: User;
 }

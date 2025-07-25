@@ -32,6 +32,6 @@ export default class Permission extends Model {
   @Column(DataType.STRING)
   permission!: string;
 
-  @BelongsToMany(() => Role, () => RolePermission)
+  @BelongsToMany(() => Role, () => RolePermission, "permission_id", "role_id")
   roles!: Role[];
 }

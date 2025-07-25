@@ -1,5 +1,6 @@
 import {
   AllowNull,
+  BelongsTo,
   Column,
   DataType,
   ForeignKey,
@@ -29,4 +30,10 @@ export default class RolePermission extends Model {
   @ForeignKey(() => Permission)
   @Column(DataType.UUID)
   permission_id!: string;
+
+  @BelongsTo(() => Role, { foreignKey: "role_id" })
+  role!: Role;
+
+  @BelongsTo(() => Permission, { foreignKey: "permission_id" })
+  permission!: Permission;
 }

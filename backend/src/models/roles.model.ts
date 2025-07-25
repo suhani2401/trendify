@@ -4,6 +4,7 @@ import {
   Column,
   DataType,
   Default,
+  ForeignKey,
   HasMany,
   Model,
   PrimaryKey,
@@ -34,9 +35,9 @@ export default class Role extends Model {
   @Column(DataType.STRING)
   role!: string;
 
-  @HasMany(() => User)
+  @HasMany(() => User, {foreignKey: "role_id"})
   users!: User[];
 
-  @BelongsToMany(() => Permission, () => RolePermission)
+  @BelongsToMany(() => Permission, () => RolePermission, "role_id", "permission_id")
   permissions!: Permission[];
 }
