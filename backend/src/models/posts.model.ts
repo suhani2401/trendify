@@ -12,7 +12,9 @@ import {
   Table,
 } from "sequelize-typescript";
 import User from "./users.model";
-import Comments from "./comments.model";
+import Comment from "./comments.model";
+import Like from "./likes.model";
+import Media from "./media.model";
 
 @Table({
   tableName: "posts",
@@ -49,8 +51,22 @@ export default class Post extends Model {
   user!: User;
 
   @BelongsTo(() => Post, { foreignKey: "repost_id" })
-  repostedPost!: Post;
+  reposted_post!: Post;
 
-  @HasMany(() => Comments, { foreignKey: "post_id" })
-  comments!: Comments[];
+  @HasMany(() => Comment, { foreignKey: "post_id" })
+  comments!: Comment[];
+
+  @HasMany(() => Like, {
+    foreignKey: "likeable_id",
+    scope: { likeable_type: "post" },
+    constraints: false,
+  })
+  likes?: Like[];
+
+  @HasMany(() => Media, {
+    foreignKey: "target_id",
+    scope: { target_type: "post" },
+    constraints: false,
+  })
+  post_media!: Media[];
 }

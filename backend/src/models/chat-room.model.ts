@@ -7,13 +7,15 @@ import {
   Default,
   ForeignKey,
   HasMany,
+  HasOne,
   Model,
   PrimaryKey,
   Table,
 } from "sequelize-typescript";
 import User from "./users.model";
-import ChatRoomMembers from "./chat-room-members.model";
+import ChatRoomMember from "./chat-room-members.model";
 import Messages from "./messages.model";
+import Media from "./media.model";
 
 @Table({
   tableName: "chat_rooms",
@@ -48,9 +50,16 @@ export default class ChatRoom extends Model {
   @BelongsTo(() => User, { foreignKey: "created_by" })
   creator!: User;
 
-  @BelongsToMany(() => User, () => ChatRoomMembers, "room_id", "user_id")
+  @BelongsToMany(() => User, () => ChatRoomMember, "room_id", "user_id")
   members!: User[];
 
   @HasMany(() => Messages, { foreignKey: "room_id" })
   messages!: Messages[];
+
+  @HasOne(() => Media, {
+    foreignKey: "target_id",
+    scope: { target_type: "group-profile" },
+    constraints: false,
+  })
+  group_profile!: Media;
 }

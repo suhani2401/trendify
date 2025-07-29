@@ -11,7 +11,7 @@ import ChatRoom from "./chat-room.model";
   updatedAt: 'updated_at',
   deletedAt: 'deleted_at'
 })
-export default class Messages extends Model {
+export default class Message extends Model {
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)

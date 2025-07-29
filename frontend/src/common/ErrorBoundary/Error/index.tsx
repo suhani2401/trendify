@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
-import ErrorSVG from '../../../assets/error.svg';
-import Button from '../../Button';
+import { useNavigate } from "react-router-dom";
+import ErrorSVG from "../../../assets/error.svg";
+import Button from "../../Button";
 
 interface ErrorProps {
   path?: string;
@@ -25,12 +25,11 @@ export const Error: React.FC<ErrorProps> = ({ path }) => {
         {path && (
           <div className="inline-block mx-auto">
             <Button
-              title="Back To Dashboard"
-              className="px-6 py-3 rounded-lg"
-              onClick={() => navigate(path)}>
-              {' '}
-              Back To Home{' '}
-            </Button>
+              type="button"
+              styles="px-6 py-3 rounded-lg"
+              onclick={() => navigate(path)}
+              value="Back To Home"
+            />
           </div>
         )}
       </div>

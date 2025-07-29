@@ -1,0 +1,17 @@
+import { connection } from "@/config/redis";
+import { postData } from "@/types";
+import { Queue } from "bullmq";
+
+export const postQueue = new Queue("post-queue", { connection });
+
+export const addSchedulePostToQueue = async (data: {
+  postData: postData;
+  file: { mimetype: string; path: string };
+  user_id: string;
+  post_at: string;
+}) => {
+  await postQueue.add("schedule-post", data, {
+    delay: new Date(data.post_at).getTime() - Date.now(),
+    attempts: 3,
+  });
+};

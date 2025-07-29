@@ -15,7 +15,7 @@ const getTimestamp = (): string => {
 // Get log file path for current day
 const getLogFilePath = (): string => {
   const date = getDateString();
-  const logDir = path.join(__dirname, "..", "logs");
+  const logDir = path.join(process.cwd(), "src", "logs");
   if (!fs.existsSync(logDir)) fs.mkdirSync(logDir);
   return path.join(logDir, `logs_${date}.log`);
 };

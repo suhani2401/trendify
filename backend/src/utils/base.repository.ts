@@ -5,6 +5,8 @@ import {
   ModelStatic,
   CreationAttributes,
   Transaction,
+  UpdateOptions,
+  Attributes,
 } from "sequelize";
 import { Model } from "sequelize-typescript";
 
@@ -15,30 +17,34 @@ export class BaseRepository<T extends Model> {
     this.model = model;
   }
 
-  async create(
+  async createData(
     data: CreationAttributes<T>,
     options: { transaction?: Transaction } = {}
   ): Promise<T> {
     return await this.model.create(data, options);
   }
 
-  async findOne(options: FindOptions): Promise<T | null> {
+  async findOneFromData(options: FindOptions): Promise<T | null> {
     return await this.model.findOne(options);
   }
 
-  async findAll(options?: FindOptions): Promise<T[]> {
+  async findAllData(options?: FindOptions): Promise<T[]> {
     return await this.model.findAll(options);
   }
 
-  async update(where: WhereOptions, data: Partial<T>): Promise<T[] | null> {
-    const [_, updated] = await this.model.update(data, {
-      where,
-      returning: true,
-    });
-    return updated;
+  async findByIdFromData(id: string, options?: {include?: FindOptions<Attributes<T>>['include']}): Promise<T | null> {
+    return await this.model.findByPk(id, options);
   }
 
-  async delete(where: WhereOptions): Promise<number> {
+  async updateData(data: Partial<T>, options: UpdateOptions): Promise<T[] | null> {
+    const [count, updated] = await this.model.update(data, {
+      where: options.where,
+      returning: true,
+    });
+    return count === 0 ? null : updated;
+  }
+
+  async deleteData(where: WhereOptions): Promise<number> {
     return await this.model.destroy({ where });
   }
 }

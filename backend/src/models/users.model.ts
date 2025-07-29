@@ -15,18 +15,19 @@ import {
   Unique,
 } from "sequelize-typescript";
 import Role from "@/models/roles.model";
-import UserSettings from "@/models/user-settings.model";
+import UserSetting from "@/models/user-settings.model";
 import bcrypt from "bcrypt";
-import BlockedUsers from "./blocked-users.model";
-import Comments from "./comments.model";
-import Likes from "./likes.model";
-import Followers from "./followers.model";
-import Stories from "./stories.model";
+import BlockedUser from "./blocked-users.model";
+import Comment from "./comments.model";
+import Like from "./likes.model";
+import Follower from "./followers.model";
+import Story from "./stories.model";
 import ChatRoom from "./chat-room.model";
-import ChatRoomMembers from "./chat-room-members.model";
-import Messages from "./messages.model";
+import ChatRoomMember from "./chat-room-members.model";
+import Message from "./messages.model";
 import Post from "./posts.model";
 import Notification from "./notifications.model";
+import Media from "./media.model";
 
 @Table({
   tableName: "users",
@@ -88,44 +89,51 @@ export default class User extends Model {
   @BelongsTo(() => Role, { foreignKey: "role_id" })
   role!: Role;
 
-  @HasOne(() => UserSettings, { foreignKey: "user_id" })
-  settings!: UserSettings;
+  @HasOne(() => UserSetting, { foreignKey: "user_id" })
+  settings!: UserSetting;
 
-  @BelongsToMany(() => User, () => BlockedUsers, "user_id", "blocked_user_id")
-  blockedUsers!: User[];
+  @BelongsToMany(() => User, () => BlockedUser, "user_id", "blocked_user_id")
+  blocked_users!: User[];
 
-  @BelongsToMany(() => User, () => BlockedUsers, "blocked_user_id", "user_id")
-  blockedByUsers!: User[];
+  @BelongsToMany(() => User, () => BlockedUser, "blocked_user_id", "user_id")
+  blocked_by_users!: User[];
 
   @HasMany(() => Post, { foreignKey: "user_id" })
   posts!: Post[];
 
-  @HasMany(() => Comments, { foreignKey: "user_id" })
-  comments!: Comments[];
+  @HasMany(() => Comment, { foreignKey: "user_id" })
+  comments!: Comment[];
 
-  @HasMany(() => Likes, { foreignKey: "user_id" })
-  likes!: Likes[];
+  @HasMany(() => Like, { foreignKey: "user_id" })
+  likes!: Like[];
 
-  @BelongsToMany(() => User, () => Followers, "follower_id", "following_id")
+  @BelongsToMany(() => User, () => Follower, "follower_id", "following_id")
   followers!: User[];
 
-  @BelongsToMany(() => User, () => Followers, "following_id", "follower_id")
+  @BelongsToMany(() => User, () => Follower, "following_id", "follower_id")
   following!: User[];
 
-  @HasMany(() => Stories, { foreignKey: "user_id" })
-  stories!: Stories[];
+  @HasMany(() => Story, { foreignKey: "user_id" })
+  stories!: Story[];
 
-  @BelongsToMany(() => ChatRoom, () => ChatRoomMembers, "user_id", "room_id")
+  @BelongsToMany(() => ChatRoom, () => ChatRoomMember, "user_id", "room_id")
   chat_rooms!: ChatRoom[];
 
-  @HasMany(() => Messages, { foreignKey: "sender_id" })
-  messages!: Messages[];
+  @HasMany(() => Message, { foreignKey: "sender_id" })
+  messages!: Message[];
 
   @HasMany(() => Notification, "user_id")
-  receivedNotifications!: Notification[];
+  received_notifications!: Notification[];
 
   @HasMany(() => Notification, "sender_id")
-  sentNotifications!: Notification[];
+  sent_notifications!: Notification[];
+
+  @HasOne(() => Media, {
+    foreignKey: "target_id",
+    scope: { target_type: "user-profile" },
+    constraints: false,
+  })
+  profile!: Media;
 
   @BeforeCreate
   static async hashPassword(instance: User) {

@@ -1,10 +1,10 @@
-import type { UserDetails } from "../ducks/interface";
+import type { UserDetails } from "../../interfaces";
 import {
  setLoggedInUser, clearLoggedInUser
 } from "../ducks/userSlice";
 import { store } from "../store";
 
-export const dispatchCheckLoginDetails = (loginUser: UserDetails) => {
+export const dispatchAddLoginDetails = (loginUser: UserDetails) => {
   store.dispatch(setLoggedInUser(loginUser));
 };
 

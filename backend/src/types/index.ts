@@ -1,0 +1,19 @@
+export interface UserData {
+  user_id?: string;
+  username: string;
+  fname: string;
+  lname: string;
+  email: string;
+  phone_no: string;
+  password: string;
+  confirmPassword: string;
+  role_id: string;
+  settings?: { theme: string; private_account: boolean };
+}
+
+export interface postData {
+  user_id?: string;
+  caption: string;
+  repost_id?: string;
+  post_at?: string | number | Date;
+}

@@ -2,7 +2,7 @@ import { type PropsWithChildren, Suspense } from "react";
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 import { ROUTES } from "../../constant/routesPath";
-import type { Users } from "../../redux/ducks/interface";
+import type { Users } from "../../interfaces";
 
 export const UnAuthenticateRoute: React.FC<PropsWithChildren> = ({
   children,
@@ -13,7 +13,7 @@ export const UnAuthenticateRoute: React.FC<PropsWithChildren> = ({
     return <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>;
   }
 
-  return <Navigate to={ROUTES.HOME.path} />;
+  return <Navigate to={ROUTES.FEED.path} />;
 };
 
 export default UnAuthenticateRoute;

@@ -2,19 +2,10 @@ import { generateJwtToken } from "@/helper";
 import db from "@/models";
 import { AuthRepository } from "@/modules/auth/auth.repository";
 import { addEmailToQueue } from "@/queues/email.queue";
+import { UserData } from "@/types";
 import bcrypt from "bcrypt";
-
-interface registerUserData {
-  username: string;
-  fname: string;
-  lname: string;
-  email: string;
-  phone_no: string;
-  password: string;
-  confirmPassword: string;
-  role_id: string;
-  settings?: { theme: string; private_account: boolean };
-}
+import dotenv from "dotenv";
+dotenv.config({ quiet: true });
 
 export class AuthServices {
   // This class will contain business logic related to authentication
@@ -24,22 +15,22 @@ export class AuthServices {
   async validateUser(username: string, password: string, timezone: string) {
     try {
       const user = await this.authRepository.userFindByUsername(username);
-
       if (user) {
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (isPasswordValid) {
-          const token = generateJwtToken({user_id: user.user_id, username: user.username, email: user.email, role_id: user.role_id});
+          const token = generateJwtToken(user.user_id);
           user.timezone = timezone;
-          return { user: await this.authRepository.updateUser(user), token };
+          await this.authRepository.updateUser(user);
+          return { user: await this.authRepository.userFindByUsername(username), token };
         }
         throw new Error("Invalid credentials");
       } else throw new Error("User not found");
     } catch (error) {
-      throw new Error(`Error From Services: ${error}`);
+      throw new Error(`Auth Service Error: ${error}`);
     }
   }
 
-  async register(userData: registerUserData) {
+  async register(userData: UserData) {
     const t = await db.sequelize.transaction();
 
     try {
@@ -54,10 +45,16 @@ export class AuthServices {
         throw new Error("Passwords do not match");
       }
 
+      const role_id = await this.authRepository.findRoleID("user");
+
       const { confirmPassword, settings, ...userWithoutConfirmPassword } =
         userData;
+
       const registeredUser = await this.authRepository.register(
-        userWithoutConfirmPassword,
+        {
+          ...userWithoutConfirmPassword,
+          role_id: role_id.id,
+        },
         { transaction: t }
       );
 
@@ -83,7 +80,7 @@ export class AuthServices {
       return registeredUser;
     } catch (error) {
       await t.rollback();
-      throw new Error(`Error From Services: ${error}`);
+      throw new Error(`Auth Service Error: ${error}`);
     }
   }
 }

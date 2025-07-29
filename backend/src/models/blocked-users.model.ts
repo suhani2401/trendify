@@ -10,7 +10,7 @@ import User from "./users.model";
   updatedAt: "updated_at",
   deletedAt: "deleted_at"     
 })
-export default class BlockedUsers extends Model{
+export default class BlockedUser extends Model{
   @PrimaryKey
   @ForeignKey(() => User)
   @AllowNull(false)
@@ -27,5 +27,5 @@ export default class BlockedUsers extends Model{
   user!: User;
 
   @BelongsTo(() => User, { foreignKey: "blocked_user_id" })
-  blockedUser!: User;
+  blocked_user!: User;
 };

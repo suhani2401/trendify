@@ -3,7 +3,7 @@ import storage from "redux-persist/lib/storage";
 import userReducers from "./ducks/userSlice";
 
 const persistConfig = {
-  key: "Task02_NewStructure",
+  key: "Trendify",
   storage,
 };
 

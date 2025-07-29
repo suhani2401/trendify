@@ -1,9 +1,21 @@
 import express from "express";
-import authRoute from "@/modules/auth/auth.route";
+import authRoutes from "@/modules/auth/auth.route";
+import feedRoutes from "@/modules/feed/feed.route";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app = express();
-app.use(express.json());
 
-app.use("/api/auth", authRoute);
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth", authRoutes);
+app.use("/api/feed", feedRoutes);
 
 export default app;

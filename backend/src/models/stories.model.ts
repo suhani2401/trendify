@@ -5,11 +5,13 @@ import {
   DataType,
   Default,
   ForeignKey,
+  HasMany,
   Model,
   PrimaryKey,
   Table,
 } from "sequelize-typescript";
 import User from "./users.model";
+import Media from "./media.model";
 
 @Table({
   tableName: "stories",
@@ -20,7 +22,7 @@ import User from "./users.model";
   updatedAt: "updated_at",
   deletedAt: "deleted_at",
 })
-export default class Stories extends Model {
+export default class Story extends Model {
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
@@ -37,4 +39,11 @@ export default class Stories extends Model {
 
   @BelongsTo(() => User, { foreignKey: "user_id" })
   user!: User;
+
+  @HasMany(() => Media, {
+    foreignKey: "target_id",
+    scope: { target_type: "post" },
+    constraints: false,
+  })
+  story_media!: Media[];
 }

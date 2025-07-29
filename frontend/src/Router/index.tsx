@@ -32,8 +32,8 @@ export const RoutesArray: RouteObject[] = applySuspense([
     if (route.routeType === "authenticate") {
       routeObj["element"] = (
         <AuthenticateRoute>
-          {ROUTES.HOME.path !== route.path ? (
-            <ErrorBoundary path={ROUTES.HOME.path}>route.element</ErrorBoundary>
+          {ROUTES.FEED.path !== route.path ? (
+            <ErrorBoundary path={ROUTES.FEED.path}>{route.element}</ErrorBoundary>
           ) : (
             route.element
           )}

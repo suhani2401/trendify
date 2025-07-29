@@ -10,6 +10,8 @@ import {
   Table,
 } from "sequelize-typescript";
 import User from "./users.model";
+import Post from "./posts.model";
+import Comment from "./comments.model";
 
 @Table({
   tableName: "likes",
@@ -20,7 +22,7 @@ import User from "./users.model";
   updatedAt: "updated_at",
   deletedAt: "deleted_at",
 })
-export default class Likes extends Model {
+export default class Like extends Model {
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
@@ -37,8 +39,14 @@ export default class Likes extends Model {
 
   @AllowNull(false)
   @Column(DataType.STRING)
-  likeable_type!: string;
+  likeable_type!: "post" | "comment";
 
   @BelongsTo(() => User, { foreignKey: "user_id" })
-  user!: User;  
+  user!: User;
+
+  @BelongsTo(() => Post, { foreignKey: "likeable_id", constraints: false })
+  likeable_post!: Post;
+
+  @BelongsTo(() => Comment, { foreignKey: "likeable_id", constraints: false })
+  likeable_comment!: Comment;
 }

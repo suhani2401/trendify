@@ -10,7 +10,7 @@ import User from "@/models/users.model";
   updatedAt: "updated_at",
   deletedAt: "deleted_at",
 })
-export default class UserSettings extends Model {
+export default class UserSetting extends Model {
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)

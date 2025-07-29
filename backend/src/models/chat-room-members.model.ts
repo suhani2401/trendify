@@ -11,7 +11,7 @@ import User from "./users.model";
   updatedAt: "updated_at",
   deletedAt: "deleted-at",
 })
-export default class ChatRoomMembers extends Model {
+export default class ChatRoomMember extends Model {
   @PrimaryKey
   @ForeignKey(() => ChatRoom)
   @AllowNull(false)
@@ -28,5 +28,5 @@ export default class ChatRoomMembers extends Model {
   user!: User;
 
   @BelongsTo(() => ChatRoom, { foreignKey: "room_id" })
-  chatRoom!: ChatRoom;
+  chat_room!: ChatRoom;
 }

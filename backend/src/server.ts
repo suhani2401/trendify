@@ -1,9 +1,10 @@
 import "module-alias/register";
 import db from "@/models";
-import dotenv from "dotenv";
 import { logger } from "@/utils/logger";
 import app from "@/app";
 import "@/workers/email.worker";
+import "@/workers/post.worker";
+import dotenv from "dotenv";
 dotenv.config({ quiet: true });
 
 const PORT = process.env.PORT;

@@ -2,6 +2,8 @@ import nodemailer from "nodemailer";
 import ejs from "ejs";
 import path from "path";
 import { logger } from "@/utils/logger";
+import dotenv from "dotenv";
+dotenv.config({ quiet: true });
 
 const transporter = nodemailer.createTransport({
   service: "Gmail",

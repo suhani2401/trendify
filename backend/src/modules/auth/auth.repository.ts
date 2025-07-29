@@ -2,57 +2,75 @@ import db from "@/models";
 import { BaseRepository } from "@/utils/base.repository";
 import { Transaction } from "sequelize";
 
-export class AuthRepository extends BaseRepository<
-  typeof db.sequelize.models.User | typeof db.sequelize.models.UserSettings
-> {
+export class AuthRepository {
   // This class will contain methods related to authentication
   // such as user login, registration, and token generation.
-  private User;
-  private UserSettings;
+  private User: BaseRepository<typeof db.sequelize.models.User>;
+  private Role: BaseRepository<typeof db.sequelize.models.Role>;
+  private UserSetting: BaseRepository<typeof db.sequelize.models.UserSetting>;
   constructor() {
-    super(db.sequelize.models.User);
-    this.User = db.sequelize.models.User;
-    this.UserSettings = db.sequelize.models.UserSettings;
+    this.User = new BaseRepository(db.sequelize.models.User);
+    this.Role = new BaseRepository(db.sequelize.models.Role);
+    this.UserSetting = new BaseRepository(db.sequelize.models.UserSetting);
   }
 
-  async userFindByUsername(username: string): Promise<typeof this.User | null> {
+  async findRoleID(
+    role: string
+  ): Promise<typeof db.sequelize.models.Role | null> {
     try {
-      return this.User.findOne({ where: { username } });
+      return await this.Role.findOneFromData({ where: { role } });
+    } catch (error) {
+      throw new Error("Role not found");
+    }
+  }
+
+  async userFindByUsername(
+    username: string
+  ): Promise<typeof db.sequelize.models.User | null> {
+    try {
+      return await this.User.findOneFromData({
+        where: { username },
+        include: [
+          { model: db.sequelize.models.Media, attributes: ["media_url"] },
+        ],
+      });
     } catch (error) {
       throw new Error("User not found");
     }
   }
 
   async updateUser(
-    user: Partial<typeof this.User>
-  ): Promise<typeof this.User | null> {
+    user: Partial<typeof db.sequelize.models.User>
+  ): Promise<typeof db.sequelize.models.User | null> {
     try {
-      return this.User.update(
-        { username: user.username },
-        { timezone: user.timezone }
+      return await this.User.updateData(
+        { timezone: user.timezone },
+        { where: { username: user.username } }
       );
     } catch (error) {
+      console.log(error);
       throw new Error("Failed to add user timezone");
     }
   }
 
   async register(
-    userData: Partial<typeof this.User>,
+    userData: Partial<typeof db.sequelize.models.User>,
     options?: { transaction?: Transaction }
-  ): Promise<typeof this.User | null> {
+  ): Promise<typeof db.sequelize.models.User | null> {
     try {
-      return this.User.create(userData, options);
+      return await this.User.createData(userData, options);
     } catch (error) {
+      console.log(error);
       throw new Error("Registration failed");
     }
   }
 
   async updateUserSettings(
-    settings: Partial<typeof this.UserSettings>,
+    settings: Partial<typeof db.sequelize.models.UserSetting>,
     options?: { transaction?: Transaction }
-  ): Promise<typeof this.UserSettings | null> {
+  ): Promise<typeof db.sequelize.models.UserSetting | null> {
     try {
-      return this.UserSettings.create(settings, options);
+      return await this.UserSetting.createData(settings, options);
     } catch (error) {
       throw new Error("Failed to update user settings");
     }

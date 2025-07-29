@@ -20,7 +20,7 @@ import User from "./users.model";
   updatedAt: "updated_at",
   deletedAt: "deleted_at",
 })
-export default class Followers extends Model {
+export default class Follower extends Model {
   @PrimaryKey
   @ForeignKey(() => User)
   @AllowNull(false)
