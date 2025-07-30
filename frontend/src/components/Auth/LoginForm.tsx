@@ -1,14 +1,14 @@
 import { useForm } from "react-hook-form";
-import Button from "../../common/Button";
-import InputBox from "../../common/InputBox";
-import type { LoginDetails } from "../../interfaces";
+import Button from "@/common/Button";
+import InputBox from "@/common/InputBox";
+import type { LoginDetails } from "@/interfaces";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { loginValidationSchema } from "../../validationSchema";
-import { loginUser } from "../../api/auth.api";
+import { loginValidationSchema } from "@/validationSchema";
+import { loginUser } from "@/api/auth.api";
 import { toast } from "react-toastify";
-import { dispatchAddLoginDetails } from "../../redux/dispatch/user.dispatch";
+import { dispatchAddLoginDetails } from "@/redux/dispatch/user.dispatch";
 import { NavLink, useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constant/routesPath";
+import { ROUTES } from "@/constant/routesPath";
 
 const LoginForm = () => {
   const navigate = useNavigate();
@@ -27,7 +27,11 @@ const LoginForm = () => {
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const newUser = await loginUser({ ...value, timezone });
+      console.log(newUser);
       toast.success("User LoggedIn SuccessFully");
+      if (newUser.data.user.profile === null) {
+        newUser.data.user.profile = "https://res.cloudinary.com/dafro9byb/image/upload/v1753800126/default_aclgor.jpg"
+      }
       dispatchAddLoginDetails(newUser.data.user);
       navigate(ROUTES.FEED.path);
     } catch (error) {

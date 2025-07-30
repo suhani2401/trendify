@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import ErrorSVG from "../../../assets/error.svg";
-import Button from "../../Button";
+import ErrorSVG from "@/assets/error.svg";
+import Button from "@/common/Button";
 
 interface ErrorProps {
   path?: string;

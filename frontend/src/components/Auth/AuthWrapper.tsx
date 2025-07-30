@@ -1,3 +1,4 @@
+import { SquareArrowDownRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 interface AuthWrapperProps {
@@ -10,7 +11,7 @@ const AuthWrapper = ({ title, children }: AuthWrapperProps) => {
       <div className="bg-gradient-to-b from-blue-100 to-white p-8 rounded-2xl shadow-xl w-full max-w-sm">
         <div className="flex justify-center items-center mb-6">
           <div className="bg-gray-100 flex justify-center align-middle p-3 rounded-xl">
-            <span className="material-icons text-gray-700">login</span>
+            <SquareArrowDownRight />
           </div>
         </div>
 

@@ -6,7 +6,7 @@ export const postQueue = new Queue("post-queue", { connection });
 
 export const addSchedulePostToQueue = async (data: {
   postData: postData;
-  file: { mimetype: string; path: string };
+  file: { mimetype: string; path: string } | null;
   user_id: string;
   post_at: string;
 }) => {

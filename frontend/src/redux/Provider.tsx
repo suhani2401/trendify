@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react";
-import { store } from "./store";
+import { store } from "@/redux/store";
 import { Provider } from "react-redux";
 
 const Providers = ({ children }: PropsWithChildren) => {

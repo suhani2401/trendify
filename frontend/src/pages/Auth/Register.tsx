@@ -1,5 +1,5 @@
-import AuthWrapper from "../../components/Auth/AuthWrapper";
-import RegisterForm from "../../components/Auth/RegisterForm";
+import AuthWrapper from "@/components/Auth/AuthWrapper";
+import RegisterForm from "@/components/Auth/RegisterForm";
 
 const Register = () => {
   return (

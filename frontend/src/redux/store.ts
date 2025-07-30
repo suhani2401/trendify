@@ -2,7 +2,7 @@ import { configureStore, type Middleware } from "@reduxjs/toolkit";
 import { persistStore } from "redux-persist";
 import { logger } from "redux-logger";
 
-import { persistedReducer } from "./root.reducer";
+import { persistedReducer } from "@/redux/root.reducer";
 
 const Middlewares: Middleware[] = [];
 

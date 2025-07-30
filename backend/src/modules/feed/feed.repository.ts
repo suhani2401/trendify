@@ -54,14 +54,14 @@ export class FeedRepository {
         attributes: ["following_id"],
       });
       const followingIds = following.map((f) => f.following_id);
-      console.log(followingIds);
+
       return await this.Post.findAllData({
         where: { user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] } },
         include: [
           { model: db.sequelize.models.Media, attributes: ["media_url"] },
           {
             model: db.sequelize.models.User,
-            attributes: ["username"],
+            attributes: ["username", "fname", "lname"],
             include: [
               { model: db.sequelize.models.Media, attributes: ["media_url"] },
             ],

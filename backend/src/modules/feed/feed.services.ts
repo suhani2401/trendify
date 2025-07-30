@@ -7,23 +7,26 @@ export class FeedService {
 
   async createPost(
     postData: postData,
-    file: {mimetype: string, path: string},
+    file: { mimetype: string; path: string } | null,
     user_id: string
   ) {
     const t = await db.sequelize.transaction();
 
     try {
       const target_type = "post";
-      const media_type = file.mimetype.split("/")[0];
+      const media_type = file ? file.mimetype.split("/")[0] : null;
 
       const loggedInUser = await this.feedRepo.findUserById(user_id);
       postData.user_id = loggedInUser.user_id;
 
       const post = await this.feedRepo.createPost(postData, { transaction: t });
-      await this.feedRepo.createMedia(
-        { target_id: post.id, target_type, media_url: file.path, media_type },
-        { transaction: t }
-      );
+
+      if (file) {
+        await this.feedRepo.createMedia(
+          { target_id: post.id, target_type, media_url: file.path, media_type },
+          { transaction: t }
+        );
+      }
       await t.commit();
       return post;
     } catch (error) {

@@ -5,11 +5,10 @@ import {
   createBrowserRouter,
 } from "react-router-dom";
 
-import { ROUTES } from "../constant/routesPath";
-import AuthenticateRoute from "./RouteGaurd/AuthenticateRoute";
-import UnAuthenticateRoute from "./RouteGaurd/UnAuthenticateRoute";
-import ErrorBoundary from "../common/ErrorBoundary";
-// import ErrorBoundary from "../ErrorBoundary";
+import { ROUTES } from "@/constant/routesPath";
+import AuthenticateRoute from "@/Router/RouteGaurd/AuthenticateRoute";
+import UnAuthenticateRoute from "@/Router/RouteGaurd/UnAuthenticateRoute";
+import ErrorBoundary from "@/common/ErrorBoundary";
 
 const applySuspense = (routes: RouteObject[]): RouteObject[] => {
   return routes.map((route) => ({

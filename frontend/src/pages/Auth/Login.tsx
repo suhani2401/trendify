@@ -1,5 +1,5 @@
-import AuthWrapper from "../../components/Auth/AuthWrapper";
-import LoginForm from "../../components/Auth/LoginForm";
+import AuthWrapper from "@/components/Auth/AuthWrapper";
+import LoginForm from "@/components/Auth/LoginForm";
 
 const Login = () => {
   return (

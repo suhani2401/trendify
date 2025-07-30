@@ -1,6 +1,6 @@
 import persistReducer from "redux-persist/es/persistReducer";
 import storage from "redux-persist/lib/storage";
-import userReducers from "./ducks/userSlice";
+import userReducers from "@/redux/ducks/userSlice";
 
 const persistConfig = {
   key: "Trendify",

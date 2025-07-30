@@ -1,10 +1,10 @@
 import { useForm } from "react-hook-form";
-import Button from "../../common/Button";
-import InputBox from "../../common/InputBox";
-import type { UserDetails } from "../../interfaces";
+import Button from "@/common/Button";
+import InputBox from "@/common/InputBox";
+import type { UserDetails } from "@/interfaces";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { registerValidationSchema } from "../../validationSchema";
-import { registerUser } from "../../api/auth.api";
+import { registerValidationSchema } from "@/validationSchema";
+import { registerUser } from "@/api/auth.api";
 import { toast } from "react-toastify";
 
 const RegisterForm = () => {

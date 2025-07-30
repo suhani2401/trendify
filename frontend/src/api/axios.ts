@@ -1,5 +1,5 @@
 import axios, { type AxiosRequestConfig } from "axios";
-import type { LoginDetails, UserDetails } from "../interfaces";
+import type { LoginDetails, UserDetails } from "@/interfaces";
 
 axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 axios.defaults.withCredentials = true;

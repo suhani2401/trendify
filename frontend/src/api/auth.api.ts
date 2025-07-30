@@ -1,5 +1,5 @@
-import type { LoginDetails, ResponseDetails, UserDetails } from "../interfaces";
-import { postApi } from "./axios";
+import type { LoginDetails, LoginResponseDetails, ResponseDetails, UserDetails } from "@/interfaces";
+import { postApi } from "@/api/axios";
 
 export const registerUser = async (registerData: UserDetails) => {
   const response = await postApi<ResponseDetails>("/auth/register", registerData);
@@ -7,6 +7,6 @@ export const registerUser = async (registerData: UserDetails) => {
 };
 
 export const loginUser = async (loginData: LoginDetails) => {
-  const response = await postApi<ResponseDetails>("/auth/login", loginData);
+  const response = await postApi<LoginResponseDetails>("/auth/login", loginData);
   return response.data;
 };

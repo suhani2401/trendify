@@ -1,9 +1,14 @@
 import type { UseFormRegister } from "react-hook-form";
 import type React from "react";
-import type { LoginDetails, UserDetails } from "../interfaces";
+import type {
+  CreatePostDetails,
+  LoginDetails,
+  UserDetails,
+} from "@/interfaces";
+import type { ReactNode } from "react";
 
 interface InputBoxDetails {
-  label: string;
+  label?: string | ReactNode;
   id: string;
   type: string;
   value?: string;
@@ -11,7 +16,8 @@ interface InputBoxDetails {
   placeholder?: string;
   register?:
     | ReturnType<UseFormRegister<UserDetails>>
-    | ReturnType<UseFormRegister<LoginDetails>>;
+    | ReturnType<UseFormRegister<LoginDetails>>
+    | ReturnType<UseFormRegister<CreatePostDetails>>;
   error?: { message?: string };
   styles?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -20,7 +26,10 @@ interface InputBoxDetails {
 const InputBox = (props: InputBoxDetails) => {
   return (
     <div className="flex flex-col text-black/70">
-      <label htmlFor={props.id} className="mt-3">
+      <label
+        htmlFor={props.id}
+        className={props.type === "file" ? "mt-3 cursor-pointer" : "mt-3"}
+      >
         {props.label}
       </label>
       <input
@@ -34,7 +43,7 @@ const InputBox = (props: InputBoxDetails) => {
           props.type !== "file"
             ? "outline outline-black/20 rounded-md mt-2 py-2 px-2.5 bg-white " +
               props.styles
-            : "file:border file:border-black/20 file:rounded-md file:mr-5 file:py-1 file:px-2.5 file:bg-black/10"
+            : "hidden"
         }
       />
       {props.error && (

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { FeedController } from "./ feed.controller";
+import { FeedController } from "@/modules/feed/feed.controller";
 import { authMiddleware } from "@/middlewares/auth.middleware";
 import upload from "@/utils/cloudinaryStorage";
 
