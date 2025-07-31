@@ -8,10 +8,12 @@ export class AuthRepository {
   private User: BaseRepository<typeof db.sequelize.models.User>;
   private Role: BaseRepository<typeof db.sequelize.models.Role>;
   private UserSetting: BaseRepository<typeof db.sequelize.models.UserSetting>;
+  private Media: BaseRepository<typeof db.sequelize.models.Media>;
   constructor() {
     this.User = new BaseRepository(db.sequelize.models.User);
     this.Role = new BaseRepository(db.sequelize.models.Role);
     this.UserSetting = new BaseRepository(db.sequelize.models.UserSetting);
+    this.Media = new BaseRepository(db.sequelize.models.Media);
   }
 
   async findRoleID(
@@ -62,6 +64,17 @@ export class AuthRepository {
     } catch (error) {
       console.log(error);
       throw new Error("Registration failed");
+    }
+  }
+
+  async addProfile(
+    profileData: Partial<typeof db.sequelize.models.Media>,
+    options?: { transaction?: Transaction }
+  ): Promise<typeof db.sequelize.models.Media | null> {
+    try {
+      return await this.Media.createData(profileData, options);
+    } catch (error) {
+      throw new Error("Failed to add user profile");
     }
   }
 

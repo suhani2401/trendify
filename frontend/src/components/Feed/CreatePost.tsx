@@ -1,12 +1,15 @@
-import { createPost } from "@/api/feed.api";
 import Button from "@/common/Button";
 import InputBox from "@/common/InputBox";
 import type { CreatePostDetails, UsersSlice } from "@/interfaces";
-import { FolderUp } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 
-const CreatePost = () => {
+interface Props {
+  onCreate: (formData: FormData) => void;
+}
+
+const CreatePost = ({ onCreate }: Props) => {
+  const loggedInUser = useSelector((state: UsersSlice) => state.loggedInUser);
   const {
     register,
     handleSubmit,
@@ -14,19 +17,17 @@ const CreatePost = () => {
   } = useForm<CreatePostDetails>({
     mode: "onTouched",
   });
-  const loggedInUser = useSelector((state: UsersSlice) => state.loggedInUser);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const onSubmit = async (value: any) => {
-    try {
-      const formData = new FormData();
-      formData.append("post", value.post[0]);
-      formData.append("caption", value.caption);
-      formData.append("post_at", value.post_at);
-      const post = await createPost(formData);
-      console.log(post);
-    } catch (error) {
-      console.log(error);
-    }
+
+  const onSubmit = async (value: CreatePostDetails) => {
+    const formData = new FormData();
+
+    Array.from(value.post).forEach((file) => {
+      formData.append("post", file);
+    });
+    formData.append("caption", value.caption);
+    formData.append("post_at", value.post_at);
+
+    onCreate(formData);
   };
   return (
     <div className="px-4">
@@ -36,7 +37,7 @@ const CreatePost = () => {
       >
         <div className="flex items-start gap-4">
           <img
-            src={loggedInUser.profile}
+            src={loggedInUser.profile?.media_url}
             alt=""
             className="size-8 rounded-full"
           />
@@ -54,7 +55,6 @@ const CreatePost = () => {
         <div className="flex justify-between items-center">
           <div className="flex justify-center items-center gap-3">
             <InputBox
-              label={<FolderUp />}
               type="file"
               id="post"
               name="post"
@@ -62,10 +62,10 @@ const CreatePost = () => {
               error={errors.post}
             />
             <InputBox
-              // label={<CalendarDays className="size-5" />}
               type="datetime-local"
               id="post_at"
               name="post_at"
+              min={new Date().toISOString()}
               register={register("post_at")}
               error={errors.post_at}
             />

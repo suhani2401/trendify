@@ -17,3 +17,8 @@ export interface postData {
   repost_id?: string;
   post_at?: string | number | Date;
 }
+
+export interface LikeData {
+  likeable_id: string;
+  likeable_type: string;
+}

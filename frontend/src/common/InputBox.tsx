@@ -11,6 +11,7 @@ interface InputBoxDetails {
   label?: string | ReactNode;
   id: string;
   type: string;
+  min?: string;
   value?: string;
   name: string;
   placeholder?: string;
@@ -37,13 +38,15 @@ const InputBox = (props: InputBoxDetails) => {
         type={props.type}
         name={props.name}
         id={props.id}
+        min={props.min}
+        multiple={props.type === "file" && true}
         placeholder={props.placeholder}
         onChange={props.onChange}
         className={
           props.type !== "file"
-            ? "outline outline-black/20 rounded-md mt-2 py-2 px-2.5 bg-white " +
+            ? "outline outline-black/20 rounded-md py-1 px-2.5 bg-white " +
               props.styles
-            : "hidden"
+            : "file:border file:border-black/20 file:rounded-md file:mr-5 file:py-1 file:px-2.5 file:bg-black/10"
         }
       />
       {props.error && (

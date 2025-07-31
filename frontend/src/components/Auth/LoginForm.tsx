@@ -29,9 +29,6 @@ const LoginForm = () => {
       const newUser = await loginUser({ ...value, timezone });
       console.log(newUser);
       toast.success("User LoggedIn SuccessFully");
-      if (newUser.data.user.profile === null) {
-        newUser.data.user.profile = "https://res.cloudinary.com/dafro9byb/image/upload/v1753800126/default_aclgor.jpg"
-      }
       dispatchAddLoginDetails(newUser.data.user);
       navigate(ROUTES.FEED.path);
     } catch (error) {

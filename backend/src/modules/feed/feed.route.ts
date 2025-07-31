@@ -6,7 +6,9 @@ import upload from "@/utils/cloudinaryStorage";
 const router = Router();
 const feedController = new FeedController();
 
-router.post('/create-post', upload.single("post"), authMiddleware, feedController.createPost);
+router.post('/create-post', upload.array("post"), authMiddleware, feedController.createPost);
 router.get('/posts', authMiddleware, feedController.listPost);
+router.post('/likes', authMiddleware, feedController.likePost);
+router.delete('/remove-like', authMiddleware, feedController.removeLike);
 
 export default router;

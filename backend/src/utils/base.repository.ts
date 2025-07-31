@@ -32,11 +32,17 @@ export class BaseRepository<T extends Model> {
     return await this.model.findAll(options);
   }
 
-  async findByIdFromData(id: string, options?: {include?: FindOptions<Attributes<T>>['include']}): Promise<T | null> {
+  async findByIdFromData(
+    id: string,
+    options?: { where?: WhereOptions, include?: FindOptions<Attributes<T>>["include"] }
+  ): Promise<T | null> {
     return await this.model.findByPk(id, options);
   }
 
-  async updateData(data: Partial<T>, options: UpdateOptions): Promise<T[] | null> {
+  async updateData(
+    data: Partial<T>,
+    options: UpdateOptions
+  ): Promise<T[] | null> {
     const [count, updated] = await this.model.update(data, {
       where: options.where,
       returning: true,
@@ -46,5 +52,16 @@ export class BaseRepository<T extends Model> {
 
   async deleteData(where: WhereOptions): Promise<number> {
     return await this.model.destroy({ where });
+  }
+
+  async bulkDataCreate(
+    data: Array<CreationAttributes<T>>,
+    options: { transaction?: Transaction } = {}
+  ): Promise<T[]> {
+    return await this.model.bulkCreate(data, options);
+  }
+
+  async restoreData(where: WhereOptions): Promise<void> {
+    return await this.model.restore({where});
   }
 }

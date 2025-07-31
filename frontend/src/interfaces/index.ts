@@ -11,7 +11,7 @@ export interface UserDetails {
   lname?: string;
   email: string;
   phone_no: string;
-  profile?: string;
+  profile?: { media_url: string };
   password: string;
   confirmPassword: string;
   bio?: string;
@@ -25,6 +25,7 @@ export interface PostDetails {
   user_id: string;
   created_at: string;
   caption: string;
+  is_liked_byUser: boolean;
   post_media: { media_url: string }[];
   user: {
     username: string;
@@ -34,10 +35,17 @@ export interface PostDetails {
   };
 }
 
+export interface LikeData {
+  id: string;
+  user_id: string;
+  likeable_id: string;
+  likeable_type: string;
+}
+
 export interface CreatePostDetails {
   caption: string;
   post_at: string;
-  post: File;
+  post: FileList;
 }
 
 export interface UsersSlice {
@@ -45,14 +53,13 @@ export interface UsersSlice {
 }
 
 export interface ResponseDetails {
-  data: UserDetails | PostDetails[];
+  data: UserDetails | PostDetails[] | PostDetails | LikeData[] | LikeData;
   status: number;
   message: string;
 }
 
 export interface LoginResponseDetails {
-  data: { user: UserDetails, token: string };
+  data: { user: UserDetails; token: string };
   status: number;
   message: string;
 }
-

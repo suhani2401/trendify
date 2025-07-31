@@ -1,19 +1,25 @@
 import db from "@/models";
+import { LikeData } from "@/types";
 import { BaseRepository } from "@/utils/base.repository";
 import { Op } from "sequelize";
 import { Transaction } from "sequelize";
+import { SuggestionRepository } from "../Suggesstions/suggestions.repository";
 
 export class FeedRepository {
   private User: BaseRepository<typeof db.sequelize.models.User>;
   private Post: BaseRepository<typeof db.sequelize.models.Post>;
   private Media: BaseRepository<typeof db.sequelize.models.Media>;
-  private Follower: BaseRepository<typeof db.sequelize.models.Follower>;
+  private Like: BaseRepository<typeof db.sequelize.models.Like>;
+
   constructor() {
     this.User = new BaseRepository(db.sequelize.models.User);
     this.Post = new BaseRepository(db.sequelize.models.Post);
     this.Media = new BaseRepository(db.sequelize.models.Media);
-    this.Follower = new BaseRepository(db.sequelize.models.Follower);
+    this.Like = new BaseRepository(db.sequelize.models.Like);
   }
+
+  suggestionRepo = new SuggestionRepository();
+
   async findUserById(
     user_id: string
   ): Promise<typeof db.sequelize.models.User | null> {
@@ -25,6 +31,35 @@ export class FeedRepository {
     }
   }
 
+  async getPostById(
+    post_id: string, user_id: string
+  ): Promise<typeof db.sequelize.models.Post | null> {
+    try {
+      const followingIds = this.suggestionRepo.getAllFollowings(user_id);
+
+      return await this.Post.findByIdFromData(post_id, {
+        where: { user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] } },
+        include: [
+          { model: db.sequelize.models.Media, attributes: ["media_url"] },
+          {
+            model: db.sequelize.models.Like,
+            where: { user_id },
+            required: false,
+          },
+          {
+            model: db.sequelize.models.User,
+            attributes: ["username", "fname", "lname"],
+            include: [
+              { model: db.sequelize.models.Media, attributes: ["media_url"] },
+            ],
+          },
+        ],
+      });
+    } catch (error) {
+      throw new Error("Field to find post by id");
+    }
+  }
+
   async createPost(
     postData: Partial<typeof db.sequelize.models.Post>,
     options?: { transaction?: Transaction }
@@ -32,33 +67,37 @@ export class FeedRepository {
     try {
       return await this.Post.createData(postData, options);
     } catch (error) {
-      throw new Error("Post can't create");
+      throw new Error("Failed to create post");
     }
   }
 
   async createMedia(
-    media: Partial<typeof db.sequelize.models.Media>,
+    media: Partial<typeof db.sequelize.models.Media>[],
     options?: { transaction?: Transaction }
   ): Promise<typeof db.sequelize.models.Media | null> {
     try {
-      return await this.Media.createData(media, options);
+      return await this.Media.bulkDataCreate(media, options);
     } catch (error) {
-      throw new Error("Media can't create");
+      throw new Error("Failed to create media");
     }
   }
 
-  async getAllPosts(user_id: string) {
+  async getAllPosts(
+    user_id: string
+  ): Promise<(typeof db.sequelize.models.Post)[]> {
     try {
-      const following = await this.Follower.findAllData({
-        where: { follower_id: user_id },
-        attributes: ["following_id"],
-      });
-      const followingIds = following.map((f) => f.following_id);
+     
+      const followingIds = this.suggestionRepo.getAllFollowings(user_id);
 
-      return await this.Post.findAllData({
+      const postList = await this.Post.findAllData({
         where: { user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] } },
         include: [
           { model: db.sequelize.models.Media, attributes: ["media_url"] },
+          {
+            model: db.sequelize.models.Like,
+            where: { user_id },
+            required: false,
+          },
           {
             model: db.sequelize.models.User,
             attributes: ["username", "fname", "lname"],
@@ -69,9 +108,58 @@ export class FeedRepository {
         ],
         order: [["created_at", "DESC"]],
       });
+
+      return postList.map((p) => ({
+        ...p.toJSON(),
+        is_liked_byUser: p.likes && p.likes.length > 0,
+      }));
     } catch (error) {
       console.log(error);
       throw new Error("Post failed to list");
+    }
+  }
+
+  async likePost(
+    likeData: LikeData,
+    user_id: string
+  ): Promise<typeof db.sequelize.models.Like> {
+    try {
+      const listLikes = await this.Like.findOneFromData({
+        where: {
+          [Op.and]: {
+            likeable_id: likeData.likeable_id,
+            user_id,
+            deleted_at: { [Op.ne]: null },
+          },
+        },
+        paranoid: false,
+      });
+      console.log(listLikes);
+      if (!listLikes) {
+        console.log(false);
+        return await this.Like.createData({ user_id, ...likeData });
+      } else {
+        console.log(true);
+        return await this.Like.restoreData({
+          [Op.and]: {
+            likeable_id: likeData.likeable_id,
+            user_id,
+            deleted_at: { [Op.ne]: null },
+          },
+        });
+      }
+    } catch (error) {
+      console.log(error);
+      throw new Error("Likes failed to add");
+    }
+  }
+
+  async removeLike(likeable_id: string, user_id: string) {
+    try {
+      console.log("remove");
+      return await this.Like.deleteData({ [Op.and]: { likeable_id, user_id } });
+    } catch (error) {
+      throw new Error("Likes failed to remove");
     }
   }
 }

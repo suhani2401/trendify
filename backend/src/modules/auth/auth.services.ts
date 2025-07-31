@@ -21,7 +21,10 @@ export class AuthServices {
           const token = generateJwtToken(user.user_id);
           user.timezone = timezone;
           await this.authRepository.updateUser(user);
-          return { user: await this.authRepository.userFindByUsername(username), token };
+          return {
+            user: await this.authRepository.userFindByUsername(username),
+            token,
+          };
         }
         throw new Error("Invalid credentials");
       } else throw new Error("User not found");
@@ -54,6 +57,17 @@ export class AuthServices {
         {
           ...userWithoutConfirmPassword,
           role_id: role_id.id,
+        },
+        { transaction: t }
+      );
+
+      await this.authRepository.addProfile(
+        {
+          target_id: registeredUser.user_id,
+          target_type: "user-profile",
+          media_url:
+            "https://res.cloudinary.com/dafro9byb/image/upload/v1753800126/default_aclgor.jpg",
+          media_type: "image",
         },
         { transaction: t }
       );

@@ -27,7 +27,7 @@ const Sidebar = () => {
       <div className="profile flex flex-col justify-center items-center">
             <img
               className="rounded-full size-20 p-1 outline-2 outline-black/50"
-              src={loggedInUser.profile}
+              src={loggedInUser.profile?.media_url}
               alt="Profile"
             />
             <p className="mt-2">
