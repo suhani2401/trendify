@@ -1,8 +1,10 @@
 import Button from "@/common/Button";
 import InputBox from "@/common/InputBox";
 import type { CreatePostDetails, UsersSlice } from "@/interfaces";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
+import * as Yup from "yup";
 
 interface Props {
   onCreate: (formData: FormData) => void;
@@ -10,22 +12,46 @@ interface Props {
 
 const CreatePost = ({ onCreate }: Props) => {
   const loggedInUser = useSelector((state: UsersSlice) => state.loggedInUser);
+
+  const validateCreatePost = Yup.object({
+    caption: Yup.string().trim(),
+    media: Yup.mixed<FileList>()
+      .nullable()
+      .optional()
+      .notRequired()
+      .test(
+        "at-least-one",
+        "Either caption or media is required",
+        function (value) {
+          const { caption } = this.parent;
+          const hasCaption =
+            typeof caption === "string" && caption.trim().length > 0;
+          const hasMedia = value instanceof FileList && value.length > 0;
+          return hasCaption || hasMedia;
+        }
+      ),
+    post_at: Yup.string().optional(),
+  });
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<CreatePostDetails>({
     mode: "onTouched",
+    resolver: yupResolver(validateCreatePost),
   });
 
   const onSubmit = async (value: CreatePostDetails) => {
     const formData = new FormData();
 
-    Array.from(value.post).forEach((file) => {
-      formData.append("post", file);
-    });
-    formData.append("caption", value.caption);
-    formData.append("post_at", value.post_at);
+    if (value.media && value.media.length > 0) {
+      Array.from(value.media).forEach((file) => {
+        formData.append("post", file);
+      });
+    }
+    formData.append("caption", value.caption!);
+    formData.append("post_at", value.post_at!);
 
     onCreate(formData);
   };
@@ -52,24 +78,22 @@ const CreatePost = ({ onCreate }: Props) => {
             />
           </div>
         </div>
-        <div className="flex justify-between items-center">
-          <div className="flex justify-center items-center gap-3">
-            <InputBox
-              type="file"
-              id="post"
-              name="post"
-              register={register("post")}
-              error={errors.post}
-            />
-            <InputBox
-              type="datetime-local"
-              id="post_at"
-              name="post_at"
-              min={new Date().toISOString()}
-              register={register("post_at")}
-              error={errors.post_at}
-            />
-          </div>
+        <div className="flex justify-around items-center">
+          <InputBox
+            type="file"
+            id="media"
+            name="media"
+            register={register("media")}
+            error={errors.media}
+          />
+          <InputBox
+            type="datetime-local"
+            id="post_at"
+            name="post_at"
+            min={new Date().toISOString()}
+            register={register("post_at")}
+            error={errors.post_at}
+          />
           <Button
             type="submit"
             value="Send"

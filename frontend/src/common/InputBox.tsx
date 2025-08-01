@@ -15,10 +15,11 @@ interface InputBoxDetails {
   value?: string;
   name: string;
   placeholder?: string;
-  register?:
-    | ReturnType<UseFormRegister<UserDetails>>
-    | ReturnType<UseFormRegister<LoginDetails>>
-    | ReturnType<UseFormRegister<CreatePostDetails>>;
+  register?: ReturnType<
+    UseFormRegister<
+      UserDetails | LoginDetails | CreatePostDetails | { comment_text: string }
+    >
+  >;
   error?: { message?: string };
   styles?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;

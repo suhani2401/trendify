@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
+
 interface ButtonProperties {
-  value: string;
+  value: string | ReactNode;
   onclick?: () => void;
   styles?: string;
   type: "submit" | "reset" | "button" | undefined;

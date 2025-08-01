@@ -22,3 +22,9 @@ export interface LikeData {
   likeable_id: string;
   likeable_type: string;
 }
+
+export interface CommentData {
+  parent_comment_id?: string;
+  post_id: string;
+  comment_text: string;
+}

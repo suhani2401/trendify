@@ -1,5 +1,5 @@
 import db from "@/models";
-import { LikeData } from "@/types";
+import { CommentData, LikeData } from "@/types";
 import { BaseRepository } from "@/utils/base.repository";
 import { Op } from "sequelize";
 import { Transaction } from "sequelize";
@@ -10,12 +10,14 @@ export class FeedRepository {
   private Post: BaseRepository<typeof db.sequelize.models.Post>;
   private Media: BaseRepository<typeof db.sequelize.models.Media>;
   private Like: BaseRepository<typeof db.sequelize.models.Like>;
+  private Comment: BaseRepository<typeof db.sequelize.models.Comment>;
 
   constructor() {
     this.User = new BaseRepository(db.sequelize.models.User);
     this.Post = new BaseRepository(db.sequelize.models.Post);
     this.Media = new BaseRepository(db.sequelize.models.Media);
     this.Like = new BaseRepository(db.sequelize.models.Like);
+    this.Comment = new BaseRepository(db.sequelize.models.Comment);
   }
 
   suggestionRepo = new SuggestionRepository();
@@ -24,7 +26,11 @@ export class FeedRepository {
     user_id: string
   ): Promise<typeof db.sequelize.models.User | null> {
     try {
-      return await this.User.findByIdFromData(user_id);
+      return await this.User.findByIdFromData(user_id, {
+        include: [
+          { model: db.sequelize.models.Media, attributes: ["media_url"] },
+        ],
+      });
     } catch (error) {
       console.log(error);
       throw new Error("User not found");
@@ -32,7 +38,8 @@ export class FeedRepository {
   }
 
   async getPostById(
-    post_id: string, user_id: string
+    post_id: string,
+    user_id: string
   ): Promise<typeof db.sequelize.models.Post | null> {
     try {
       const followingIds = this.suggestionRepo.getAllFollowings(user_id);
@@ -48,7 +55,7 @@ export class FeedRepository {
           },
           {
             model: db.sequelize.models.User,
-            attributes: ["username", "fname", "lname"],
+            attributes: ["username"],
             include: [
               { model: db.sequelize.models.Media, attributes: ["media_url"] },
             ],
@@ -86,7 +93,6 @@ export class FeedRepository {
     user_id: string
   ): Promise<(typeof db.sequelize.models.Post)[]> {
     try {
-     
       const followingIds = this.suggestionRepo.getAllFollowings(user_id);
 
       const postList = await this.Post.findAllData({
@@ -100,7 +106,7 @@ export class FeedRepository {
           },
           {
             model: db.sequelize.models.User,
-            attributes: ["username", "fname", "lname"],
+            attributes: ["username"],
             include: [
               { model: db.sequelize.models.Media, attributes: ["media_url"] },
             ],
@@ -134,12 +140,9 @@ export class FeedRepository {
         },
         paranoid: false,
       });
-      console.log(listLikes);
       if (!listLikes) {
-        console.log(false);
         return await this.Like.createData({ user_id, ...likeData });
       } else {
-        console.log(true);
         return await this.Like.restoreData({
           [Op.and]: {
             likeable_id: likeData.likeable_id,
@@ -149,17 +152,95 @@ export class FeedRepository {
         });
       }
     } catch (error) {
-      console.log(error);
       throw new Error("Likes failed to add");
     }
   }
 
   async removeLike(likeable_id: string, user_id: string) {
     try {
-      console.log("remove");
       return await this.Like.deleteData({ [Op.and]: { likeable_id, user_id } });
     } catch (error) {
       throw new Error("Likes failed to remove");
+    }
+  }
+
+  async addComments(
+    commentData: CommentData,
+    user_id: string
+  ): Promise<typeof db.sequelize.models.Comment> {
+    try {
+      return this.Comment.createData({ ...commentData, user_id });
+    } catch (error) {
+      throw new Error("Failed to add comments");
+    }
+  }
+
+  async getCommentbyId(comment_id: string) {
+    try {
+      return this.Comment.findByIdFromData(comment_id, {
+        include: [
+          {
+            model: db.sequelize.models.Comment,
+            as: "child_comments",
+            include: [
+              {
+                model: db.sequelize.models.User,
+                attributes: ["username"],
+                include: [
+                  {
+                    model: db.sequelize.models.Media,
+                    attributes: ["media_url"],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            model: db.sequelize.models.User,
+            attributes: ["username"],
+            include: [
+              { model: db.sequelize.models.Media, attributes: ["media_url"] },
+            ],
+          },
+        ],
+      });
+    } catch (error) {
+      throw new Error("Failed to get comment");
+    }
+  }
+
+  async listComments(post_id: string): Promise<typeof db.sequelize.models.Comment[]> {
+    try {
+      return this.Comment.findAllData({
+        where: { post_id },
+        include: [
+          {
+            model: db.sequelize.models.Comment,
+            as: "child_comments",
+            include: [
+              {
+                model: db.sequelize.models.User,
+                attributes: ["username"],
+                include: [
+                  {
+                    model: db.sequelize.models.Media,
+                    attributes: ["media_url"],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            model: db.sequelize.models.User,
+            attributes: ["username"],
+            include: [
+              { model: db.sequelize.models.Media, attributes: ["media_url"] },
+            ],
+          },
+        ],
+      });
+    } catch (error) {
+      throw new Error("Failed to List comments");
     }
   }
 }

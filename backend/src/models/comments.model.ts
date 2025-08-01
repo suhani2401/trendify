@@ -15,7 +15,7 @@ import User from "./users.model";
 import Like from "./likes.model";
 
 @Table({
-  tableName: "media",
+  tableName: "comments",
   timestamps: true,
   paranoid: true,
   underscored: true,

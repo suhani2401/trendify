@@ -60,27 +60,55 @@ export class FeedController {
   likePost = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
-      const addlikes = await this.feedService.likePost(req.body.post_id, user_id); 
-      res.json(
-        generalResultResponse(200, "Likes added Succesfully", addlikes)
+      const addlikes = await this.feedService.likePost(
+        req.body.post_id,
+        user_id
       );
+      res.json(generalResultResponse(200, "Likes added Succesfully", addlikes));
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
       res.json(generalErrorResponse(500, "Somehting went wrong"));
     }
-  }
+  };
 
-  removeLike = async(req: Request, res: Response) => {
+  removeLike = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
       const removedLike = await this.feedService.removeLike(
         req.body.post_id,
         user_id
       );
-      res.json(generalResultResponse(200, "Likes Removed Succesfully", removedLike));
+      res.json(
+        generalResultResponse(200, "Likes Removed Succesfully", removedLike)
+      );
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
       res.json(generalErrorResponse(500, "Somehting went wrong"));
     }
-  }
+  };
+
+  addComments = async (req: Request, res: Response) => {
+    try {
+      const user_id = req.user?.data;
+      const comment = await this.feedService.addComments(req.body, user_id);
+      res.json(
+        generalResultResponse(200, "Comment Added Successfully", comment)
+      );
+    } catch (error) {
+      logger.error(`Something Went Wrong ${error}`);
+      res.json(generalErrorResponse(500, "Somehting went wrong"));
+    }
+  };
+
+  listComments = async (req: Request, res: Response) => {
+    try {
+      const comments = await this.feedService.listComments(req.body.post_id);
+      res.json(
+        generalResultResponse(200, "Comment Listed Successfully", comments)
+      );
+    } catch (error) {
+      logger.error(`Something Went Wrong ${error}`);
+      res.json(generalErrorResponse(500, "Somehting went wrong"));
+    }
+  };
 }

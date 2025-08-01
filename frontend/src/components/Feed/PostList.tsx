@@ -1,6 +1,8 @@
 import type { PostDetails } from "@/interfaces";
 import { EllipsisVertical, Heart, MessageSquareText } from "lucide-react";
 import moment from "moment";
+import { useState } from "react";
+import CommentBox from "./CommentsBox";
 
 interface Props {
   posts: PostDetails[];
@@ -8,7 +10,11 @@ interface Props {
 }
 
 const PostList = ({ posts, onLikeToggle }: Props) => {
-  console.log(posts);
+  const [isComentOpen, setIsCommentOpen] = useState(false);
+  const [post_id, setPost_id] = useState("");
+  const togglePopup = () => {
+    setIsCommentOpen(!isComentOpen);
+  };
   return (
     <>
       <div className="flex-1 overflow-auto scroll-smooth hide-scrollbar flex flex-col gap-4 p-4">
@@ -37,7 +43,7 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
                   />
                   <div className="flex flex-col">
                     <p>
-                      {p.user.fname} {p.user.lname}
+                      {p.user.username}
                     </p>
                     <p className="text-black/60 text-xs">
                       {moment(p.created_at).fromNow()}
@@ -85,7 +91,13 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
                   />
                   Like
                 </p>
-                <p className="flex gap-2 items-center cursor-pointer">
+                <p
+                  className="flex gap-2 items-center cursor-pointer"
+                  onClick={() => {
+                    togglePopup();
+                    setPost_id(p.id);
+                  }}
+                >
                   <MessageSquareText className="size-4" />
                   Comment
                 </p>
@@ -94,6 +106,19 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
           );
         })}
       </div>
+      {isComentOpen && (
+        <div className="fixed inset-0 backdrop-blur-xs z-50 flex items-center justify-center">
+          <div className="relative">
+            <div
+              className="absolute top-1 right-3 text-3xl cursor-pointer font-bold text-black/30 z-10"
+              onClick={togglePopup}
+            >
+              &times;
+            </div>
+            <CommentBox post_id={post_id} />
+          </div>
+        </div>
+      )}
     </>
   );
 };

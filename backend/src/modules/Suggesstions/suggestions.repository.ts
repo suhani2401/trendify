@@ -17,13 +17,6 @@ export class SuggestionRepository {
     try {
       const following = await this.Follower.findAllData({
         where: { follower_id: user_id },
-        include: [
-          {
-            model: db.sequelize.models.Media,
-            attributes: ["media_url"],
-            required: false,
-          },
-        ],
       });
       return following.map((f) => f.following_id);
     } catch (error) {
@@ -34,15 +27,8 @@ export class SuggestionRepository {
 
   async getFollowers(user_id: string) {
     try {
-     return await this.Follower.findAllData({
+      return await this.Follower.findAllData({
         where: { following_id: user_id },
-        include: [
-          {
-            model: db.sequelize.models.Media,
-            attributes: ["media_url"],
-            required: false,
-          },
-        ],
       });
     } catch (error) {
       throw new Error("Failed to get Followers list");
@@ -57,7 +43,7 @@ export class SuggestionRepository {
       follower_ids.push(user_id);
       return await this.User.findAllData({
         where: { user_id: { [Op.notIn]: follower_ids } },
-        attributes: ["user_id", "username", "fname", "lname"],
+        attributes: ["user_id", "username"],
         include: [
           {
             model: db.sequelize.models.Media,

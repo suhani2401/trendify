@@ -1,5 +1,5 @@
 import axios, { type AxiosRequestConfig } from "axios";
-import type { LoginDetails, UserDetails } from "@/interfaces";
+import type { CreateCommentDetails, LoginDetails, UserDetails } from "@/interfaces";
 
 axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 axios.defaults.withCredentials = true;
@@ -9,7 +9,7 @@ export const getApi = <T>(url: string, config?: AxiosRequestConfig) =>
 
 export const postApi = <T>(
   url: string,
-  data: LoginDetails | UserDetails | FormData | {post_id: string},
+  data: LoginDetails | UserDetails | FormData | {post_id: string} | CreateCommentDetails,
   config?: AxiosRequestConfig
 ) => axios.post<T>(url, data, config);
 

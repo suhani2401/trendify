@@ -29,8 +29,6 @@ export interface PostDetails {
   post_media: { media_url: string }[];
   user: {
     username: string;
-    fname: string;
-    lname: string;
     profile: { media_url: string };
   };
 }
@@ -43,9 +41,29 @@ export interface LikeData {
 }
 
 export interface CreatePostDetails {
-  caption: string;
-  post_at: string;
-  post: FileList;
+  caption?: string;
+  post_at?: string;
+  media?: FileList;
+}
+
+export interface CommentData {
+  id?: string;
+  parent_comment_id?: string;
+  child_comments: CommentData[];
+  post_id: string;
+  user_id?: string;
+  comment_text: string;
+  created_at: string;
+  user: {
+    username: string;
+    profile: { media_url: string };
+  };
+}
+
+export interface CreateCommentDetails {
+  comment_text: string;
+  post_id?: string;
+  parent_comment_id?: string;
 }
 
 export interface UsersSlice {
@@ -53,7 +71,7 @@ export interface UsersSlice {
 }
 
 export interface ResponseDetails {
-  data: UserDetails | PostDetails[] | PostDetails | LikeData[] | LikeData;
+  data: UserDetails | PostDetails[] | PostDetails | LikeData[] | LikeData | CommentData[] | CommentData;
   status: number;
   message: string;
 }

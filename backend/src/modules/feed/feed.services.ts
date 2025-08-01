@@ -1,6 +1,6 @@
 import db from "@/models";
 import { FeedRepository } from "./feed.repository";
-import { LikeData, postData } from "@/types";
+import { CommentData, LikeData, postData } from "@/types";
 
 export class FeedService {
   constructor(private feedRepo = new FeedRepository()) {}
@@ -74,6 +74,23 @@ export class FeedService {
       return await this.feedRepo.removeLike(likeable_id, user_id);
     } catch (error) {
       throw new Error(`Like Service Error: ${error}`);
+    }
+  }
+
+  async addComments(commentData: CommentData, user_id: string) {
+    try {
+      const comment = await this.feedRepo.addComments(commentData, user_id);
+      return await this.feedRepo.getCommentbyId(comment.id);
+    } catch (error) {
+      throw new Error(`Comment Service Error: ${error}`);
+    }
+  }
+
+  async listComments(post_id: string) {
+    try {
+      return await this.feedRepo.listComments(post_id,)
+    } catch (error) {
+      throw new Error(`Comment Service Error: ${error}`);
     }
   }
 }
