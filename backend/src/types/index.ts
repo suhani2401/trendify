@@ -11,8 +11,8 @@ export interface UserData {
   settings?: { theme: string; private_account: boolean };
 }
 
-export interface postData {
-  user_id?: string;
+export interface PostData {
+  user_id: string
   caption: string;
   repost_id?: string;
   post_at?: string | number | Date;

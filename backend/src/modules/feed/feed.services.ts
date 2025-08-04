@@ -1,12 +1,12 @@
 import db from "@/models";
 import { FeedRepository } from "./feed.repository";
-import { CommentData, LikeData, postData } from "@/types";
+import { CommentData, PostData } from "@/types";
 
 export class FeedService {
   constructor(private feedRepo = new FeedRepository()) {}
 
   async createPost(
-    postData: postData,
+    postData: PostData,
     files: { mimetype: string; path: string }[] | null,
     user_id: string
   ) {
@@ -14,7 +14,6 @@ export class FeedService {
 
     try {
       const target_type = "post";
-      console.log("servixe create");
 
       const loggedInUser = await this.feedRepo.findUserById(user_id);
       postData.user_id = loggedInUser.user_id;
@@ -36,7 +35,6 @@ export class FeedService {
           target_id: post.id,
           target_type,
         }));
-      console.log(updatedMedia);
 
       if (files && updatedMedia) {
         await this.feedRepo.createMedia(updatedMedia, { transaction: t });
@@ -88,7 +86,7 @@ export class FeedService {
 
   async listComments(post_id: string) {
     try {
-      return await this.feedRepo.listComments(post_id,)
+      return await this.feedRepo.listComments(post_id);
     } catch (error) {
       throw new Error(`Comment Service Error: ${error}`);
     }

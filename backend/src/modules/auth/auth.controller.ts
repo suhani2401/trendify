@@ -16,7 +16,6 @@ export class AuthController {
         password,
         timezone
       );
-      console.log(user);
       
       res.cookie("token", user.token, {
         httpOnly: true,

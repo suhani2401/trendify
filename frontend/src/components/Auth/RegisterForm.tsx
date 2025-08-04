@@ -6,8 +6,12 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { registerValidationSchema } from "@/validationSchema";
 import { registerUser } from "@/api/auth.api";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "@/constant/routesPath";
 
 const RegisterForm = () => {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -26,9 +30,9 @@ const RegisterForm = () => {
 
   const onSubmit = async (value: UserDetails) => {
     try {
-      const newUser = await registerUser(value);
-      console.log(newUser);
+      await registerUser(value);
       toast.success("User Registered SuccessFully");
+      navigate(ROUTES.LOGIN.path);
     } catch (error) {
       console.log(error);
     }

@@ -4,6 +4,7 @@ import { logger } from "@/utils/logger";
 import app from "@/app";
 import "@/workers/email.worker";
 import "@/workers/post.worker";
+import "@/workers/story.worker";
 import dotenv from "dotenv";
 dotenv.config({ quiet: true });
 

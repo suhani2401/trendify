@@ -3,7 +3,7 @@ import { CommentData, LikeData } from "@/types";
 import { BaseRepository } from "@/utils/base.repository";
 import { Op } from "sequelize";
 import { Transaction } from "sequelize";
-import { SuggestionRepository } from "../Suggesstions/suggestions.repository";
+import { SuggestionRepository } from "../suggesstions/suggestions.repository";
 
 export class FeedRepository {
   private User: BaseRepository<typeof db.sequelize.models.User>;
@@ -12,15 +12,13 @@ export class FeedRepository {
   private Like: BaseRepository<typeof db.sequelize.models.Like>;
   private Comment: BaseRepository<typeof db.sequelize.models.Comment>;
 
-  constructor() {
+  constructor(private suggestionRepo = new SuggestionRepository()) {
     this.User = new BaseRepository(db.sequelize.models.User);
     this.Post = new BaseRepository(db.sequelize.models.Post);
     this.Media = new BaseRepository(db.sequelize.models.Media);
     this.Like = new BaseRepository(db.sequelize.models.Like);
     this.Comment = new BaseRepository(db.sequelize.models.Comment);
   }
-
-  suggestionRepo = new SuggestionRepository();
 
   async findUserById(
     user_id: string

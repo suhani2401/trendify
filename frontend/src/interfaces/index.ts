@@ -25,12 +25,41 @@ export interface PostDetails {
   user_id: string;
   created_at: string;
   caption: string;
+  post_at?: Date;
+  status?: string
   is_liked_byUser: boolean;
   post_media: { media_url: string }[];
   user: {
     username: string;
     profile: { media_url: string };
   };
+}
+
+export interface StoryDetails {
+  id: string;
+  user_id: string;
+  created_at: string;
+  story_at?: Date;
+  status: string;
+  story_media: { media_url: string; media_type: string};
+  user: {
+    username: string;
+    profile: { media_url: string };
+  };
+}
+
+export interface FormatedStories {
+  user: {
+    user_id: string;
+    username: string;
+    profile: { media_url: string };
+  };
+  stories: {
+    id: string;
+    media_url: string;
+    media_type: string;
+    created_at: string;
+  }[];
 }
 
 export interface LikeData {
@@ -43,7 +72,12 @@ export interface LikeData {
 export interface CreatePostDetails {
   caption?: string;
   post_at?: string;
-  media?: FileList;
+  post?: FileList;
+}
+
+export interface CreateStoryDetails {
+  story_at: string;
+  story: FileList;
 }
 
 export interface CommentData {
@@ -71,7 +105,16 @@ export interface UsersSlice {
 }
 
 export interface ResponseDetails {
-  data: UserDetails | PostDetails[] | PostDetails | LikeData[] | LikeData | CommentData[] | CommentData;
+  data:
+    | UserDetails
+    | PostDetails[]
+    | PostDetails
+    | LikeData[]
+    | LikeData
+    | CommentData[]
+    | CommentData
+    | FormatedStories[]
+    | StoryDetails;
   status: number;
   message: string;
 }

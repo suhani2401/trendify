@@ -38,7 +38,6 @@ const CommentBox = (props: Props) => {
   useEffect(() => {
     const fetchAllComments = async () => {
       const result = await listComments(props.post_id);
-      console.log(result);
       setComments(() => buildCommentTree(result.data as CommentData[]));
     };
     fetchAllComments();

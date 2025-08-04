@@ -42,7 +42,7 @@ export default class Story extends Model {
 
   @HasMany(() => Media, {
     foreignKey: "target_id",
-    scope: { target_type: "post" },
+    scope: { target_type: "story" },
     constraints: false,
   })
   story_media!: Media[];

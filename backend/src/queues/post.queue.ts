@@ -1,11 +1,11 @@
 import { connection } from "@/config/redis";
-import { postData } from "@/types";
+import { PostData } from "@/types";
 import { Queue } from "bullmq";
 
 export const postQueue = new Queue("post-queue", { connection });
 
 export const addSchedulePostToQueue = async (data: {
-  postData: postData;
+  postData: PostData;
   files: { mimetype: string; path: string }[] | null;
   user_id: string;
   post_at: string;

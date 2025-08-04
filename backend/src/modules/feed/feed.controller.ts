@@ -28,7 +28,10 @@ export class FeedController {
           post_at,
         });
         return res.json(
-          generalResultResponse(200, "Post scheduled successfully", post_at)
+          generalResultResponse(200, "Post scheduled successfully", {
+            post_at,
+            status: "scheduled",
+          })
         );
       }
       //post immediately

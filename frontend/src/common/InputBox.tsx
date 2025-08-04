@@ -2,6 +2,7 @@ import type { UseFormRegister } from "react-hook-form";
 import type React from "react";
 import type {
   CreatePostDetails,
+  CreateStoryDetails,
   LoginDetails,
   UserDetails,
 } from "@/interfaces";
@@ -17,7 +18,7 @@ interface InputBoxDetails {
   placeholder?: string;
   register?: ReturnType<
     UseFormRegister<
-      UserDetails | LoginDetails | CreatePostDetails | { comment_text: string }
+      UserDetails | LoginDetails | CreatePostDetails | { comment_text: string } | CreateStoryDetails
     >
   >;
   error?: { message?: string };

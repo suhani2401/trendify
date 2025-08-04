@@ -41,6 +41,7 @@ export class SuggestionRepository {
     try {
       const follower_ids = await this.getAllFollowings(user_id);
       follower_ids.push(user_id);
+      
       return await this.User.findAllData({
         where: { user_id: { [Op.notIn]: follower_ids } },
         attributes: ["user_id", "username"],

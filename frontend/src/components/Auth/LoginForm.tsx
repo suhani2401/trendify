@@ -27,7 +27,6 @@ const LoginForm = () => {
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const newUser = await loginUser({ ...value, timezone });
-      console.log(newUser);
       toast.success("User LoggedIn SuccessFully");
       dispatchAddLoginDetails(newUser.data.user);
       navigate(ROUTES.FEED.path);

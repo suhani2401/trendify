@@ -14,8 +14,8 @@ const CreatePost = ({ onCreate }: Props) => {
   const loggedInUser = useSelector((state: UsersSlice) => state.loggedInUser);
 
   const validateCreatePost = Yup.object({
-    caption: Yup.string().trim(),
-    media: Yup.mixed<FileList>()
+    caption: Yup.string().trim().optional(),
+    post: Yup.mixed<FileList>()
       .nullable()
       .optional()
       .notRequired()
@@ -36,17 +36,18 @@ const CreatePost = ({ onCreate }: Props) => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<CreatePostDetails>({
     mode: "onTouched",
     resolver: yupResolver(validateCreatePost),
   });
 
-  const onSubmit = async (value: CreatePostDetails) => {
+  const onSubmit = (value: CreatePostDetails) => {
     const formData = new FormData();
 
-    if (value.media && value.media.length > 0) {
-      Array.from(value.media).forEach((file) => {
+    if (value.post && value.post.length > 0) {
+      Array.from(value.post).forEach((file) => {
         formData.append("post", file);
       });
     }
@@ -54,6 +55,7 @@ const CreatePost = ({ onCreate }: Props) => {
     formData.append("post_at", value.post_at!);
 
     onCreate(formData);
+    reset();
   };
   return (
     <div className="px-4">
@@ -81,10 +83,10 @@ const CreatePost = ({ onCreate }: Props) => {
         <div className="flex justify-around items-center">
           <InputBox
             type="file"
-            id="media"
-            name="media"
-            register={register("media")}
-            error={errors.media}
+            id="post"
+            name="post"
+            register={register("post")}
+            error={errors.post}
           />
           <InputBox
             type="datetime-local"
