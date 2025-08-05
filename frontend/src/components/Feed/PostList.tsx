@@ -17,7 +17,7 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
   };
   return (
     <>
-      <div className="flex-1 overflow-auto scroll-smooth hide-scrollbar flex flex-col gap-4 p-4">
+      <div className="flex-1 overflow-auto scroll-smooth hide-scrollbar flex flex-col gap-4">
         {(!posts || posts.length === 0) && (
           <p className="text-center text-black/60 mt-2">No Posts Yet!</p>
         )}
@@ -28,7 +28,7 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
               key={idx}
               className={
                 (media.length === 0
-                  ? "bg-amber-600/10 border border-amber-200/10"
+                  ? "bg-purple-900/15 border border-pink-200/10"
                   : "bg-blue-600/15 border border-blue-200/10") +
                 " flex flex-col justify-center items-center rounded-xl w-full"
               }
@@ -80,7 +80,7 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
                       ? "text-red-400 flex gap-2 items-center cursor-pointer"
                       : "flex gap-2 items-center cursor-pointer"
                   }
-                  onClick={() => onLikeToggle(p.id, p.is_liked_byUser)}
+                  onClick={() => onLikeToggle(p.id, p.is_liked_byUser!)}
                 >
                   <Heart
                     className={

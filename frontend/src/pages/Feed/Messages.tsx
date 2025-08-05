@@ -1,5 +1,11 @@
+import Layout from "@/components/Layout";
+
 const Messages = () => {
-  return (  <></>);
-}
- 
+  return (
+    <Layout edit="noSuggestion">
+      <></>
+    </Layout>
+  );
+};
+
 export default Messages;

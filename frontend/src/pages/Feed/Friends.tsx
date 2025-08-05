@@ -1,5 +1,12 @@
+import FriendsList from "@/components/Friends/FriendsList";
+import Layout from "@/components/Layout";
+
 const Friends = () => {
-  return <></>;
+  return (
+    <Layout>
+      <FriendsList />
+    </Layout>
+  );
 };
 
 export default Friends;

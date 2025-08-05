@@ -1,12 +1,12 @@
 import db from "@/models";
 import { BaseRepository } from "@/utils/base.repository";
-import { SuggestionRepository } from "../suggesstions/suggestions.repository";
+import { FriendsRepository } from "../friends/friends.repository";
 import { Op, Transaction } from "sequelize";
 
 export class StoryRepository {
   private Story: BaseRepository<typeof db.sequelize.models.Story>;
 
-  constructor(private suggestionRepo = new SuggestionRepository()) {
+  constructor(private friendsRepo = new FriendsRepository()) {
     this.Story = new BaseRepository(db.sequelize.models.Story);
   }
 
@@ -26,7 +26,7 @@ export class StoryRepository {
     user_id: string
   ): Promise<typeof db.sequelize.models.Story | null> {
     try {
-      const followingIds = this.suggestionRepo.getAllFollowings(user_id);
+      const followingIds = this.friendsRepo.getFollowingsIds(user_id);
 
       return await this.Story.findByIdFromData(story_id, {
         where: { user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] } },
@@ -50,9 +50,9 @@ export class StoryRepository {
     user_id: string
   ): Promise<(typeof db.sequelize.models.Story)[]> {
     try {
-      const followingIds = this.suggestionRepo.getAllFollowings(user_id);
+      const followingIds = this.friendsRepo.getFollowingsIds(user_id);
 
-     return await this.Story.findAllData({
+      return await this.Story.findAllData({
         where: {
           user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] },
           expires_at: { [Op.gt]: new Date() },

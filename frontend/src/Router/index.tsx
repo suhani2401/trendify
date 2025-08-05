@@ -31,11 +31,13 @@ export const RoutesArray: RouteObject[] = applySuspense([
     if (route.routeType === "authenticate") {
       routeObj["element"] = (
         <AuthenticateRoute>
-          {ROUTES.FEED.path !== route.path ? (
-            <ErrorBoundary path={ROUTES.FEED.path}>{route.element}</ErrorBoundary>
-          ) : (
-            route.element
-          )}
+            {ROUTES.FEED.path !== route.path ? (
+              <ErrorBoundary path={ROUTES.FEED.path}>
+                {route.element}
+              </ErrorBoundary>
+            ) : (
+             route.element
+            )}
         </AuthenticateRoute>
       );
     } else if (route.routeType === "un-authenticate") {

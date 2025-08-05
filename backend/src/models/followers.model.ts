@@ -13,7 +13,7 @@ import User from "./users.model";
 
 @Table({
   tableName: "followers",
-  timestamps: false,
+  timestamps: true,
   paranoid: true,
   underscored: true,
   createdAt: "created_at",

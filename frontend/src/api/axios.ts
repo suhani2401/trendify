@@ -9,7 +9,7 @@ export const getApi = <T>(url: string, config?: AxiosRequestConfig) =>
 
 export const postApi = <T>(
   url: string,
-  data: LoginDetails | UserDetails | FormData | {post_id: string} | CreateCommentDetails,
+  data: LoginDetails | UserDetails | FormData | {post_id: string}| {following_id: string} | CreateCommentDetails,
   config?: AxiosRequestConfig
 ) => axios.post<T>(url, data, config);
 

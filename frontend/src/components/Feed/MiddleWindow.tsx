@@ -1,12 +1,12 @@
 import type { FormatedStories, PostDetails } from "@/interfaces";
-import CreatePost from "./CreatePost";
-import PostList from "./PostList";
+import CreatePost from "@/components/Feed/CreatePost";
+import PostList from "@/components/Feed/PostList";
 import { useEffect, useState } from "react";
 import { createPost, likePost, listPost, removeLike } from "@/api/feed.api";
-import ListStories from "../Story/ListStories";
 import { toast } from "react-toastify";
+import ListStories from "@/components/Story/ListStories";
 
-const MiddleWindow = (props: { stories: FormatedStories[] }) => {
+const MiddleWindow = (props: { stories?: FormatedStories[] }) => {
   const [posts, setPosts] = useState<PostDetails[]>([]);
 
   useEffect(() => {
@@ -21,9 +21,9 @@ const MiddleWindow = (props: { stories: FormatedStories[] }) => {
     const response = await createPost(formData);
     const newPost = response.data as PostDetails;
     // Check if it's a scheduled post
-    if (newPost?.status === "scheduled") {
+    if (newPost?.status === "scheduled" && newPost.post_at) {
       toast.success(
-        `Post scheduled for ${new Date(newPost.post_at!).toLocaleString()}`
+        `Post scheduled for ${new Date(newPost.post_at).toLocaleString()}`
       );
       return;
     }
@@ -48,9 +48,10 @@ const MiddleWindow = (props: { stories: FormatedStories[] }) => {
   };
 
   return (
-    <div className="w-3/5 flex flex-col overflow-hidden">
-      <div className="text-xl font-bold px-5 py-3">Feeds</div>
-      <ListStories storyFeed={props.stories} />
+    <div className="w-3/5 flex flex-col overflow-hidden p-5">
+      <div className="text-xl font-bold">Feeds</div>
+      {!props.stories && <div>Loading stories...</div>}
+      <ListStories storyFeed={props.stories!} />
       <PostList posts={posts} onLikeToggle={handleLike} />
       <CreatePost onCreate={handleCreatePost} />
     </div>

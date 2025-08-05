@@ -5,7 +5,7 @@ import StoryView from "./StoryView";
 const ListStories = (props: { storyFeed: FormatedStories[] }) => {
   const [openStory, setOpenStory] = useState<FormatedStories | null>(null);
   return (
-    <div className="flex gap-4 overflow-x-auto px-4 py-2">
+    <div className="flex gap-4 overflow-x-auto py-4">
       {props.storyFeed.map((storyBlock) => (
         <div
           key={storyBlock.user.user_id}

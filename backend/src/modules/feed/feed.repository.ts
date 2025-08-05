@@ -3,7 +3,7 @@ import { CommentData, LikeData } from "@/types";
 import { BaseRepository } from "@/utils/base.repository";
 import { Op } from "sequelize";
 import { Transaction } from "sequelize";
-import { SuggestionRepository } from "../suggesstions/suggestions.repository";
+import { FriendsRepository } from "../friends/friends.repository";
 
 export class FeedRepository {
   private User: BaseRepository<typeof db.sequelize.models.User>;
@@ -12,7 +12,7 @@ export class FeedRepository {
   private Like: BaseRepository<typeof db.sequelize.models.Like>;
   private Comment: BaseRepository<typeof db.sequelize.models.Comment>;
 
-  constructor(private suggestionRepo = new SuggestionRepository()) {
+  constructor(private friendsRepo = new FriendsRepository()) {
     this.User = new BaseRepository(db.sequelize.models.User);
     this.Post = new BaseRepository(db.sequelize.models.Post);
     this.Media = new BaseRepository(db.sequelize.models.Media);
@@ -40,7 +40,7 @@ export class FeedRepository {
     user_id: string
   ): Promise<typeof db.sequelize.models.Post | null> {
     try {
-      const followingIds = this.suggestionRepo.getAllFollowings(user_id);
+      const followingIds = await this.friendsRepo.getFollowingsIds(user_id);
 
       return await this.Post.findByIdFromData(post_id, {
         where: { user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] } },
@@ -91,7 +91,7 @@ export class FeedRepository {
     user_id: string
   ): Promise<(typeof db.sequelize.models.Post)[]> {
     try {
-      const followingIds = this.suggestionRepo.getAllFollowings(user_id);
+      const followingIds = await this.friendsRepo.getFollowingsIds(user_id);
 
       const postList = await this.Post.findAllData({
         where: { user_id: { [Op.or]: [user_id, { [Op.in]: followingIds }] } },
@@ -207,7 +207,9 @@ export class FeedRepository {
     }
   }
 
-  async listComments(post_id: string): Promise<typeof db.sequelize.models.Comment[]> {
+  async listComments(
+    post_id: string
+  ): Promise<(typeof db.sequelize.models.Comment)[]> {
     try {
       return this.Comment.findAllData({
         where: { post_id },
