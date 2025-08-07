@@ -24,15 +24,16 @@ const LoginForm = () => {
   });
 
   const onSubmit = async (value: LoginDetails) => {
-    try {
-      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const newUser = await loginUser({ ...value, timezone });
-      toast.success("User LoggedIn SuccessFully");
-      dispatchAddLoginDetails(newUser.data.user);
-      navigate(ROUTES.FEED.path);
-    } catch (error) {
-      console.log(error);
-    }
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const userLoggedIn = await loginUser({ ...value, timezone });
+  
+    if (userLoggedIn.status !== 200) toast.warning(userLoggedIn.message);
+    
+      if (userLoggedIn.status === 200) {
+        toast.success("User LoggedIn SuccessFully");
+        dispatchAddLoginDetails(userLoggedIn.data.user);
+        navigate(ROUTES.FEED.path);
+      }
   };
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

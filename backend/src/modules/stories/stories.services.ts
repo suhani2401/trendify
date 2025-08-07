@@ -1,6 +1,7 @@
 import db from "@/models";
 import { StoryRepository } from "./stories.repository";
 import { FeedRepository } from "../feed/feed.repository";
+import { removeStoryToQueue } from "@/queues/removeStory.queue";
 
 export class StoryService {
   constructor(
@@ -46,6 +47,12 @@ export class StoryService {
         await this.feedRepo.createMedia(updatedMedia, { transaction: t });
       }
       await t.commit();
+
+      await removeStoryToQueue({
+        expires_at: story.expires_at,
+        story_id: story.id,
+      });
+
       return await this.storyRepo.getStoryById(story.id, user_id);
     } catch (error) {
       await t.rollback();

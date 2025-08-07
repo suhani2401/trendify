@@ -4,7 +4,7 @@ interface ButtonProperties {
   value: string | ReactNode;
   onclick?: () => void;
   styles?: string;
-  type: "submit" | "reset" | "button" | undefined;
+  type?: "submit" | "reset" | "button" | undefined;
 }
 
 const Button = (props: ButtonProperties) => {

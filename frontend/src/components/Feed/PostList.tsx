@@ -28,9 +28,9 @@ const PostList = ({ posts, onLikeToggle }: Props) => {
               key={idx}
               className={
                 (media.length === 0
-                  ? "bg-purple-900/15 border border-pink-200/10"
-                  : "bg-blue-600/15 border border-blue-200/10") +
-                " flex flex-col justify-center items-center rounded-xl w-full"
+                  ? "bg-purple-950/10 border border-pink-200/10"
+                  : "bg-blue-600/10 border border-blue-200/10") +
+                " flex flex-col justify-center items-center rounded-xl w-full shadow-lg"
               }
             >
               {/* Profile */}

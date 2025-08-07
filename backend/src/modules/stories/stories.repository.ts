@@ -73,8 +73,16 @@ export class StoryRepository {
         order: [["created_at", "DESC"]],
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw new Error("Post failed to list");
+    }
+  }
+
+  async removeStory(story_id: string) {
+    try {
+      return await this.Story.deleteData({ where: { id: story_id } });
+    } catch (error) {
+      throw new Error("Story failed to remove");
     }
   }
 }

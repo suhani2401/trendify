@@ -50,7 +50,7 @@ export class AuthRepository {
         { where: { username: user.username } }
       );
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw new Error("Failed to add user timezone");
     }
   }
@@ -61,8 +61,8 @@ export class AuthRepository {
   ): Promise<typeof db.sequelize.models.User | null> {
     try {
       return await this.User.createData(userData, options);
-    } catch (error) {
-      console.log(error);
+    } catch (error: any) {
+      if (error.errors[0].message === "email must be unique") throw new Error(error.errors[0].message);
       throw new Error("Registration failed");
     }
   }

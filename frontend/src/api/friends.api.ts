@@ -11,12 +11,12 @@ export const addFollowers = async (following_id: string) => {
   return response.data;
 };
 
-export const getFollowers = async () => {
-  const response = await getApi<ResponseDetails>("/friends/followers");
+export const getFollowers = async (searchString: string) => {
+  const response = await postApi<ResponseDetails>("/friends/followers", {searchString});
   return response.data;
 };
 
-export const getFollowings = async () => {
-  const response = await getApi<ResponseDetails>("/friends/followings");
+export const getFollowings = async (searchString: string) => {
+  const response = await postApi<ResponseDetails>("/friends/followings", {searchString});
   return response.data;
 };

@@ -23,7 +23,7 @@ const FriendsCard = ({
       </span>
       <Button
         type="button"
-        value="Follow"
+        value="Following"
         styles="bg-black py-1 px-4 rounded-xl hover:bg-gray-900 transition"
       />
     </div>

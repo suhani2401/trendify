@@ -18,7 +18,7 @@ import Messages from "./messages.model";
 import Media from "./media.model";
 
 @Table({
-  tableName: "chat_rooms",
+  tableName: "chat_room",
   timestamps: true,
   paranoid: true,
   underscored: true,
@@ -32,6 +32,16 @@ export default class ChatRoom extends Model {
   @Column(DataType.UUID)
   id!: string;
 
+  @AllowNull(true)
+  @Default(null)
+  @Column(DataType.UUID)
+  user_a_id!: string;
+
+  @AllowNull(true)
+  @Default(null)
+  @Column(DataType.UUID)
+  user_b_id!: string;
+
   @AllowNull(false)
   @Default(false)
   @Column(DataType.BOOLEAN)
@@ -43,7 +53,8 @@ export default class ChatRoom extends Model {
   name!: string;
 
   @ForeignKey(() => User)
-  @AllowNull(false)
+  @AllowNull(true)
+  @Default(null)
   @Column(DataType.UUID)
   created_by!: string;
 

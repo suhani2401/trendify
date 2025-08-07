@@ -6,17 +6,19 @@ import friendsRoutes from "@/modules/friends/friends.route";
 import profileRoutes from "@/modules/profile/profile.route";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
+dotenv.config({ quiet: true });
 
 const app = express();
 
+app.use(express.json());
+app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
     credentials: true,
   })
 );
-app.use(express.json());
-app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/feed", feedRoutes);

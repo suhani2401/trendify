@@ -21,8 +21,6 @@ export class BaseRepository<T extends Model> {
     data: CreationAttributes<T>,
     options: { transaction?: Transaction } = {}
   ): Promise<T> {
-    console.log("Creating in model:", this.model.name);
-    console.log("Data to insert:", data);
     return await this.model.create(data, options);
   }
 

@@ -1,19 +1,18 @@
-import { getPostsForProfile } from "@/api/profile.api";
-import type { PostDetails, UsersSlice } from "@/interfaces";
+import { ProfileDetails } from "@/api/profile.api";
+import type { ProfileData, UsersSlice } from "@/interfaces";
 import { Heart, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 const ProfilePage = () => {
   const [activeTab, setActiveTab] = useState("posts");
-  const [posts, setPosts] = useState<PostDetails[]>([]);
+  const [profile, setProfile] = useState<ProfileData>();
   const loggedInUser = useSelector((state: UsersSlice) => state.loggedInUser);
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const posts = await getPostsForProfile();
-      console.log(posts);
-      setPosts(posts.data as PostDetails[]);
+      const profileData = await ProfileDetails();
+      setProfile(profileData.data as ProfileData);
     };
 
     fetchPosts();
@@ -42,10 +41,10 @@ const ProfilePage = () => {
           </p>
           <div className="flex gap-4 text-sm">
             <span className="font-semibold">
-              1,240 <span className="font-normal text-gray-500">Followers</span>
+              {profile?.followers_count} <span className="font-normal text-gray-500">Followers</span>
             </span>
             <span className="font-semibold">
-              320 <span className="font-normal text-gray-500">Following</span>
+              {profile?.followings_count} <span className="font-normal text-gray-500">Following</span>
             </span>
           </div>
         </div>
@@ -85,10 +84,13 @@ const ProfilePage = () => {
       {/* Posts Grid */}
       {activeTab === "posts" && (
         <div className="grid grid-cols-3 gap-1 overflow-auto h-90 hide-scrollbar">
-          {posts.map((post, idx) => (
+          {profile?.posts.length === 0 && (
+            <div className="text-black/70 text-xl px-5">No Post Yet!</div>
+          )}
+          {profile?.posts.map((post, idx) => (
             <div
               key={idx}
-              className="relative group h-50 text-lg shadow-md rounded-lg bg-purple-900/15"
+              className="relative group h-50 text-lg shadow-md rounded-lg bg-purple-950/10"
             >
               {post.post_media.length > 0 &&
                 post.post_media.map((post_img, idx) => (
@@ -104,7 +106,7 @@ const ProfilePage = () => {
                   {post.caption}
                 </div>
               )}
-              <div className="absolute inset-0 bg-black/80 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition">
+              <div className="absolute inset-0 bg-black/70 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition">
                 <span className="text-white flex items-center gap-1">
                   <Heart
                     className={
@@ -127,12 +129,16 @@ const ProfilePage = () => {
       {/* media grid */}
       {activeTab === "media" && (
         <div className="grid grid-cols-3 gap-1 overflow-auto h-90 hide-scrollbar">
-          {posts.map((post) => (
+          {profile?.posts.filter((post) => post.post_media.length > 0).length ===
+            0 && (
+            <div className="text-black/70 text-xl px-5">No Media Yet!</div>
+          )}
+          {profile?.posts.map((post) => (
             <>
               {post.post_media.map((post_img, idx) => (
                 <div
                   key={idx}
-                  className="relative group h-50 text-lg shadow-md rounded-lg bg-purple-900/15"
+                  className="relative group h-50 text-lg shadow-md rounded-lg"
                 >
                   <img
                     key={idx}

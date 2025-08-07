@@ -30,15 +30,17 @@ export interface PostDetails {
   is_liked_byUser?: boolean;
   like_count: string;
   comment_count: string;
-  likes: {
-    username: string;
-    profile: { media_url: string };
-  }[];
   post_media: { media_url: string }[];
   user: {
     username: string;
     profile: { media_url: string };
   };
+}
+
+export interface ProfileData {
+  posts: PostDetails[];
+  followers_count: number;
+  followings_count: number;
 }
 
 export interface StoryDetails {
@@ -144,7 +146,8 @@ export interface ResponseDetails {
     | StoryDetails
     | SuggestionList[]
     | { follower_id: string; following_id: string }
-    | Follower[];
+    | Follower[]
+    | ProfileData;
   status: number;
   message: string;
 }

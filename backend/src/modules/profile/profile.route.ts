@@ -5,6 +5,6 @@ import { authMiddleware } from "@/middlewares/auth.middleware";
 const router = Router();
 const profileController = new ProfileController();
 
-router.get("/posts", authMiddleware, profileController.getPostsByLoggedInUser);
+router.get("/", authMiddleware, profileController.ProfileDetails);
 
 export default router;

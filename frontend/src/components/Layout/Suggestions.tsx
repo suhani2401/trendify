@@ -1,5 +1,6 @@
 import { addFollowers, listSuggestions } from "@/api/friends.api";
 import Button from "@/common/Button";
+import InputBox from "@/common/InputBox";
 import type { SuggestionList } from "@/interfaces";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -20,13 +21,14 @@ const Suggestions = () => {
   const handleFollow = async(following_id: string) => {
     await addFollowers(following_id);
     setFollowing((prev) => [following_id, ...prev]);
-    toast.success("Followed!");
+    toast.info("Followed!");
   }
 
   return (
     <div className="w-1/5 flex flex-col overflow-hidden">
       <div className="text-xl font-bold p-5">Suggestions</div>
-      <div className="flex flex-col justify-center gap-3 px-5 py-3">
+      <div className="px-5"><InputBox type="text" name="search" id="search" placeholder="Search..." /></div>
+      <div className="flex flex-col justify-center gap-3 p-5">
         {suggestions.length == 0 && <span className="text-black/50 text-center text-lg">No Suggeations Yet!</span>}
         {suggestions.map((suggestion) => (
           <div

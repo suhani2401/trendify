@@ -9,13 +9,23 @@ module.exports = {
         primaryKey: true,
         defaultValue: Sequelize.UUIDV4,
       },
+      user_a_id: {
+        type: Sequelize.STRING,
+        allowNull: true,
+        defaultValue: null,
+      },
+      user_b_id: {
+        type: Sequelize.STRING,
+        allowNull: true,
+        defaultValue: null,
+      },
       is_group: {
         type: Sequelize.BOOLEAN,
         allowNull: false,
         defaultValue: false,
       },
       name: { type: Sequelize.STRING, allowNull: true, defaulwtValue: null },
-      created_by: { type: Sequelize.STRING, allowNull: false },
+      created_by: { type: Sequelize.STRING, allowNull: true, defaultValue: null },
       created_at: { type: Sequelize.DATE, allowNull: false },
       updated_at: { type: Sequelize.DATE, allowNull: false },
       deleted_at: { type: Sequelize.DATE, allowNull: true },
@@ -23,11 +33,7 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    /**
-     * Add reverting commands here.
-     *
-     * Example:
-     * await queryInterface.dropTable('users');
-     */
+    await queryInterface.dropTable("chat_room");
+
   },
 };

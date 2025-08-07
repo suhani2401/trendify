@@ -16,7 +16,7 @@ export class AuthController {
         password,
         timezone
       );
-      
+
       res.cookie("token", user.token, {
         httpOnly: true,
         maxAge: 24 * 60 * 60 * 1000, // 1 day
@@ -24,10 +24,10 @@ export class AuthController {
 
       res.json(generalResultResponse(200, "Login successful", user));
     } catch (error: any) {
-      if (error.message === "User not found") {
+      if (error.message.includes("User not found")) {
         logger.error(`User not found ${error}`);
         res.json(generalErrorResponse(404, "User not found"));
-      } else if (error.message === "Invalid credentials") {
+      } else if (error.message.includes("Invalid credentials")) {
         logger.error(`Invalid credentials ${error}`);
         res.json(generalErrorResponse(401, "Invalid credentials"));
       } else {
@@ -36,7 +36,6 @@ export class AuthController {
       }
     }
   };
-
 
   register = async (req: Request, res: Response) => {
     const userData = req.body;
@@ -48,10 +47,13 @@ export class AuthController {
       );
     } catch (error: any) {
       logger.error(`Registration failed ${error}`);
-      if (error.message === "Username already exists") {
+      if (error.message.includes("Username already exists")) {
         logger.error(`Username already exists ${error}`);
-        res.json(generalErrorResponse(409, "Username already exists"));
-      } else if (error.message === "Passwords do not match") {
+        res.json(generalErrorResponse(406, "Username already exists"));
+      } else if (error.message.includes("email must be unique")) {
+        logger.error(`Email already exists ${error}`);
+        res.json(generalErrorResponse(409, "Email already exists"));
+      } else if (error.message.includes("Passwords do not match")) {
         logger.error(`Passwords do not match ${error}`);
         res.json(generalErrorResponse(400, "Passwords do not match"));
       } else {

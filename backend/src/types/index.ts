@@ -28,3 +28,9 @@ export interface CommentData {
   post_id: string;
   comment_text: string;
 }
+
+export interface MessagePayload {
+  sender_id: string;
+  room_id: string;
+  message: string;
+}

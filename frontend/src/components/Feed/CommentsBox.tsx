@@ -43,7 +43,7 @@ const CommentBox = (props: Props) => {
     fetchAllComments();
   }, [props.post_id]);
 
-  const onsubmit = async (value: CreateCommentDetails) => {
+  const onsubmit = async (value: CreateCommentDetails, reset?: () => void) => {
     await addComment({
       comment_text: value.comment_text,
       post_id: props.post_id,
@@ -51,6 +51,7 @@ const CommentBox = (props: Props) => {
     });
     const result = await listComments(props.post_id);
     setComments(() => buildCommentTree(result.data as CommentData[]));
+     if(reset) reset();
   };
   return (
     <div className="bg-gray-200 flex flex-col gap-5 shadow-xl rounded-xl p-5">

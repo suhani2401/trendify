@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 import * as Yup from "yup";
 
 interface Props {
-  onCreate: (formData: FormData) => void;
+  onCreate: (formData: FormData, isPopupOpen: boolean) => void;
 }
 
 const CreatePost = ({ onCreate }: Props) => {
@@ -44,6 +44,7 @@ const CreatePost = ({ onCreate }: Props) => {
   });
 
   const onSubmit = (value: CreatePostDetails) => {
+    console.log(value.post);
     const formData = new FormData();
 
     if (value.post && value.post.length > 0) {
@@ -54,15 +55,13 @@ const CreatePost = ({ onCreate }: Props) => {
     formData.append("caption", value.caption!);
     formData.append("post_at", value.post_at!);
 
-    onCreate(formData);
+    onCreate(formData, false);
     reset();
   };
   return (
-    <div className="px-4">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="rounded-xl bg-neutral-950/10 p-5"
-      >
+    <div className="rounded-xl bg-gray-300 border border-black/5 p-5">
+      <span className="text-lg">Create Post</span>
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-3">
         <div className="flex items-start gap-4">
           <img
             src={loggedInUser.profile?.media_url}
@@ -80,11 +79,12 @@ const CreatePost = ({ onCreate }: Props) => {
             />
           </div>
         </div>
-        <div className="flex justify-around items-center">
+        <div className="flex justify-around items-center gap-5">
           <InputBox
             type="file"
             id="post"
             name="post"
+            accept="image/*, video/*"
             register={register("post")}
             error={errors.post}
           />

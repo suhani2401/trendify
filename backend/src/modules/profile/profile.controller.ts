@@ -6,11 +6,11 @@ import { Request, Response } from "express";
 export class ProfileController {
   constructor(private profileService = new ProfileService()) {}
 
-  getPostsByLoggedInUser = async (req: Request, res: Response) => {
+  ProfileDetails = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
-      const posts = await this.profileService.getPostsByLoggedInUser(user_id);
-      res.json(generalResultResponse(200, "Posts Listed Successfully", posts));
+      const posts = await this.profileService.ProfileDetails(user_id);
+      res.json(generalResultResponse(200, "Profile display Successfully", posts));
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
       res.json(generalErrorResponse(500, "Somehting went wrong"));

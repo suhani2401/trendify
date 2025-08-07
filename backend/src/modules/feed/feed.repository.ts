@@ -30,7 +30,7 @@ export class FeedRepository {
         ],
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw new Error("User not found");
     }
   }
@@ -118,7 +118,7 @@ export class FeedRepository {
         is_liked_byUser: p.likes && p.likes.length > 0,
       }));
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw new Error("Post failed to list");
     }
   }
@@ -238,6 +238,7 @@ export class FeedRepository {
             ],
           },
         ],
+        order: [["created_at", "DESC"]],
       });
     } catch (error) {
       throw new Error("Failed to List comments");

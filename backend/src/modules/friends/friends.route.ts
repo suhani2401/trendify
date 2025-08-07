@@ -7,7 +7,7 @@ const friendsController = new FriendsController();
 
 router.get("/suggestions", authMiddleware, friendsController.suggestions);
 router.post("/add-follower", authMiddleware, friendsController.addFollowers);
-router.get('/followers', authMiddleware, friendsController.getAllFollowers);
-router.get("/followings", authMiddleware, friendsController.getAllFollowing);
+router.post('/followers', authMiddleware, friendsController.getAllFollowers);
+router.post("/followings", authMiddleware, friendsController.getAllFollowing);
 
 export default router;

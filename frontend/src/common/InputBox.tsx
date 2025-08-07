@@ -6,7 +6,7 @@ import type {
   LoginDetails,
   UserDetails,
 } from "@/interfaces";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 interface InputBoxDetails {
   label?: string | ReactNode;
@@ -14,15 +14,22 @@ interface InputBoxDetails {
   type: string;
   min?: string;
   value?: string;
+  ref?: Ref<HTMLInputElement>;
   name: string;
   placeholder?: string;
   register?: ReturnType<
     UseFormRegister<
-      UserDetails | LoginDetails | CreatePostDetails | { comment_text: string } | CreateStoryDetails
+      | UserDetails
+      | LoginDetails
+      | CreatePostDetails
+      | { comment_text: string }
+      | CreateStoryDetails
+      | { message: string }
     >
   >;
   error?: { message?: string };
   styles?: string;
+  accept?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -44,6 +51,8 @@ const InputBox = (props: InputBoxDetails) => {
         multiple={props.type === "file" && true}
         placeholder={props.placeholder}
         onChange={props.onChange}
+        accept={props.accept}
+        ref={props.ref}
         className={
           props.type !== "file"
             ? "outline outline-black/20 rounded-md py-1 px-2.5 bg-white " +

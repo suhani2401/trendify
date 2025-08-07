@@ -1,7 +1,7 @@
 import type { ResponseDetails } from "@/interfaces";
 import { getApi } from "./axios";
 
-export const getPostsForProfile = async () => {
-  const response = await getApi<ResponseDetails>("/profile/posts");
+export const ProfileDetails = async () => {
+  const response = await getApi<ResponseDetails>("/profile");
   return response.data;
 };

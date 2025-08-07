@@ -43,7 +43,8 @@ export class FriendsController {
   getAllFollowers = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
-      const followers = await this.friendsService.getFollowers(user_id);
+      const searchString = req.body.searchString;
+      const followers = await this.friendsService.getFollowers(user_id, searchString);
       res.json(
         generalResultResponse(200, "Followers Listed Successfully", followers)
       );
@@ -56,7 +57,8 @@ export class FriendsController {
   getAllFollowing = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
-      const followings = await this.friendsService.getfollowings(user_id);
+      const searchString = req.body.searchString;
+      const followings = await this.friendsService.getfollowings(user_id, searchString);
       res.json(
         generalResultResponse(200, "Followers Listed Successfully", followings)
       );

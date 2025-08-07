@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import * as Yup from "yup";
 
 interface Props {
-  onCreate: (comment: CreateCommentDetails) => void;
+  onCreate: (comment: CreateCommentDetails, reset: () => void ) => void;
   post_id: string;
 }
 
@@ -19,15 +19,20 @@ const CreateComment = (props: Props) => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<CreateCommentDetails>({
     defaultValues: { comment_text: "" },
     resolver: yupResolver(validateCommentBox),
   });
+  
+  const onSubmit = (data: CreateCommentDetails) => {
+    props.onCreate(data, reset);
+  }
 
   return (
     <form
-      onSubmit={handleSubmit(props.onCreate)}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex justify-center items-center gap-5"
     >
       <InputBox

@@ -16,16 +16,15 @@ export class FriendsRepository {
     following_id: string
   ): Promise<string[]> {
     try {
-      console.log("Calling addFollowers with:", { follower_id, following_id });
       return await this.Follower.createData({ follower_id, following_id });
     } catch (error) {
-      console.error("Follower insert failed:", error); // ← Add this
+      console.error("Follower insert failed:", error);
       throw new Error("Failed to add followers");
     }
   }
 
   async getFollowers(
-    user_id: string
+    user_id: string, searchString?: string
   ): Promise<(typeof db.sequelize.models.Follower)[]> {
     try {
       return await this.Follower.findAllData({
@@ -33,6 +32,7 @@ export class FriendsRepository {
         include: [
           {
             model: db.sequelize.models.User,
+            where: {username: {[Op.like]: `%${searchString}%`}},
             attributes: ["username"],
             as: "follower",
             include: [
@@ -51,7 +51,7 @@ export class FriendsRepository {
   }
 
   async getAllFollowings(
-    user_id: string
+    user_id: string, searchString?: string
   ): Promise<(typeof db.sequelize.models.Follower)[]> {
     try {
       return await this.Follower.findAllData({
@@ -59,6 +59,7 @@ export class FriendsRepository {
         include: [
           {
             model: db.sequelize.models.User,
+            where: { username: { [Op.like]: `%${searchString}%` } },
             attributes: ["username"],
             as: "following",
             include: [
@@ -72,7 +73,7 @@ export class FriendsRepository {
         ],
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw new Error("Failed to get Followings list");
     }
   }
@@ -82,7 +83,7 @@ export class FriendsRepository {
       const following = await this.getAllFollowings(user_id);
       return following.map((f) => f.following_id);
     } catch (error) {
-      console.log(error);
+      console.error(error);
       throw new Error("Failed to get Followings list");
     }
   }
@@ -108,4 +109,5 @@ export class FriendsRepository {
       throw new Error("Failed to get Suggestions list");
     }
   }
+  
 }
