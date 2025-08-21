@@ -6,7 +6,7 @@ import type {
   LoginDetails,
   UserDetails,
 } from "@/interfaces";
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 
 interface InputBoxDetails {
   label?: string | ReactNode;
@@ -14,7 +14,6 @@ interface InputBoxDetails {
   type: string;
   min?: string;
   value?: string;
-  ref?: Ref<HTMLInputElement>;
   name: string;
   placeholder?: string;
   register?: ReturnType<
@@ -52,7 +51,6 @@ const InputBox = (props: InputBoxDetails) => {
         placeholder={props.placeholder}
         onChange={props.onChange}
         accept={props.accept}
-        ref={props.ref}
         className={
           props.type !== "file"
             ? "outline outline-black/20 rounded-md py-1 px-2.5 bg-white " +

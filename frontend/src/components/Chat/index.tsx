@@ -13,11 +13,11 @@ const Chat = () => {
   const loggedInUser = useSelector((state: UsersSlice) => state.loggedInUser);
 
   useEffect(() => {
-    const fetUsers = async () => {
+    const fetchUsers = async () => {
       const users = await getFollowings();
       setUsers(users.data as Follower[]);
     };
-    fetUsers();
+    fetchUsers();
   }, []);
 
   const handleClickOnUser = (receiver_id: string) => {

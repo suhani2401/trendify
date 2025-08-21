@@ -24,7 +24,7 @@ export class FriendsRepository {
   }
 
   async getFollowers(
-    user_id: string, searchString?: string
+    user_id: string
   ): Promise<(typeof db.sequelize.models.Follower)[]> {
     try {
       return await this.Follower.findAllData({
@@ -32,7 +32,6 @@ export class FriendsRepository {
         include: [
           {
             model: db.sequelize.models.User,
-            where: {username: {[Op.like]: `%${searchString}%`}},
             attributes: ["username"],
             as: "follower",
             include: [
@@ -51,7 +50,7 @@ export class FriendsRepository {
   }
 
   async getAllFollowings(
-    user_id: string, searchString?: string
+    user_id: string
   ): Promise<(typeof db.sequelize.models.Follower)[]> {
     try {
       return await this.Follower.findAllData({
@@ -59,7 +58,6 @@ export class FriendsRepository {
         include: [
           {
             model: db.sequelize.models.User,
-            where: { username: { [Op.like]: `%${searchString}%` } },
             attributes: ["username"],
             as: "following",
             include: [
@@ -109,5 +107,4 @@ export class FriendsRepository {
       throw new Error("Failed to get Suggestions list");
     }
   }
-  
 }

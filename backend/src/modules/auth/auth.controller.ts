@@ -10,6 +10,7 @@ export class AuthController {
 
   login = async (req: Request, res: Response) => {
     const { username, password, timezone } = req.body;
+    console.log(username);
     try {
       const user = await this.authServices.validateUser(
         username,

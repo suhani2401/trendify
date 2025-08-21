@@ -19,17 +19,17 @@ export class FriendsService {
     }
   }
 
-  async getFollowers(user_id: string, searchString?: string) {
+  async getFollowers(user_id: string) {
     try {
-      return await this.friendsRepo.getFollowers(user_id, searchString);
+      return await this.friendsRepo.getFollowers(user_id);
     } catch (error) {
       throw new Error(`Friends Services Error: ${error}`);
     }
   }
 
-  async getfollowings(user_id: string, searchString?: string) {
+  async getfollowings(user_id: string) {
     try {
-      return await this.friendsRepo.getAllFollowings(user_id, searchString);
+      return await this.friendsRepo.getAllFollowings(user_id);
     } catch (error) {
       throw new Error(`Friends Services Error: ${error}`);
     }

@@ -19,7 +19,7 @@ export class FriendsController {
       );
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
-      res.json(generalErrorResponse(500, "Somehting went wrong"));
+      res.json(generalErrorResponse(500, "Something went wrong"));
     }
   };
 
@@ -36,35 +36,33 @@ export class FriendsController {
       );
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
-      res.json(generalErrorResponse(500, "Somehting went wrong"));
+      res.json(generalErrorResponse(500, "Something went wrong"));
     }
   };
 
   getAllFollowers = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
-      const searchString = req.body.searchString;
-      const followers = await this.friendsService.getFollowers(user_id, searchString);
+      const followers = await this.friendsService.getFollowers(user_id);
       res.json(
         generalResultResponse(200, "Followers Listed Successfully", followers)
       );
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
-      res.json(generalErrorResponse(500, "Somehting went wrong"));
+      res.json(generalErrorResponse(500, "Something went wrong"));
     }
   };
 
   getAllFollowing = async (req: Request, res: Response) => {
     try {
       const user_id = req.user?.data;
-      const searchString = req.body.searchString;
-      const followings = await this.friendsService.getfollowings(user_id, searchString);
+      const followings = await this.friendsService.getfollowings(user_id);
       res.json(
         generalResultResponse(200, "Followers Listed Successfully", followings)
       );
     } catch (error) {
       logger.error(`Something Went Wrong ${error}`);
-      res.json(generalErrorResponse(500, "Somehting went wrong"));
+      res.json(generalErrorResponse(500, "Something went wrong"));
     }
   };
 }

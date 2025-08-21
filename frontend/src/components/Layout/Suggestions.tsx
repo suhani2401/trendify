@@ -29,7 +29,7 @@ const Suggestions = () => {
       <div className="text-xl font-bold p-5">Suggestions</div>
       <div className="px-5"><InputBox type="text" name="search" id="search" placeholder="Search..." /></div>
       <div className="flex flex-col justify-center gap-3 p-5">
-        {suggestions.length == 0 && <span className="text-black/50 text-center text-lg">No Suggeations Yet!</span>}
+        {suggestions.length == 0 && <span className="text-black/50 text-center text-lg">No Suggestions Yet!</span>}
         {suggestions.map((suggestion) => (
           <div
             key={suggestion.user_id}
